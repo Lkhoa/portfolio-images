@@ -162,6 +162,11 @@
   .reader-close svg { width: 16px; height: 16px; color: var(--ink); }
   .reader-iframe { flex: 1; width: 100%; border: none; background: #fff; }
 
+  .article-body { display: none; margin-top: 14px; font-size: 0.95rem; line-height: 1.8; color: var(--ink-soft); }
+  .article-body p { margin-bottom: 1em; }
+  .article-item.open .article-body { display: block; }
+  .article-item.open { cursor: default; }
+  .article-item.open:hover { opacity: 1; }
   .loading-msg { text-align: center; padding: 60px 0; color: var(--muted); font-size: 0.85rem; letter-spacing: 0.1em; }
 
   footer { padding: 32px 40px; border-top: 1px solid rgba(184,147,90,0.15);
@@ -291,7 +296,7 @@
 
   <footer>
     <p>© <span id="yr">2026</span> Lê Khoa — Lead Architect · Design Manager, Đà Nẵng</p>
-    <a href="https://medium.com/@lekhoa-kts" target="_blank">Medium ↗</a>
+    <a href="mailto:Lekhoa.kts@gmail.com">Lekhoa.kts@gmail.com</a>
   </footer>
 </div>
 
@@ -363,22 +368,6 @@
       <div class="loading-msg">Fetching articles…</div>
     </div>
   </div>
-</div>
-
-<!-- ══ ARTICLE READER (iframe overlay) ══ -->
-<div class="article-reader" id="article-reader">
-  <div class="reader-bar">
-    <div class="reader-title" id="reader-title"></div>
-    <div class="reader-actions">
-      <a class="reader-link" id="reader-link" href="#" target="_blank">Open in Medium ↗</a>
-      <button class="reader-close" onclick="closeReader()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-        </svg>
-      </button>
-    </div>
-  </div>
-  <iframe class="reader-iframe" id="reader-iframe" src="" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
 </div>
 
 <script>
@@ -507,77 +496,36 @@ async function loadGithubFolder(folder, slideshowId) {
   }
 }
 
-// ── Writing / Medium RSS → iframe reader ──
-async function loadWriting() {
+// ── Writing: articles live in this file (no Medium — it is blocked by some Vietnamese ISPs) ──
+// To add an article, add an object to ARTICLES (newest first):
+// { title: 'Title', date: '2027-01-15', summary: 'One or two lines.', body: ['Paragraph 1', 'Paragraph 2'] }
+var ARTICLES = [];
+
+function loadWriting() {
   window._wLoaded = true;
   var el = document.getElementById('article-list');
-  el.innerHTML = '<div class="loading-msg">Loading…</div>';
-
-  // Use Netlify function as proxy (same origin, no CORS)
-  var proxies = [
-    '/.netlify/functions/rss',
-    'https://corsproxy.io/?' + encodeURIComponent('https://lekhoa-kts.medium.com/feed'),
-    'https://api.allorigins.win/get?url=' + encodeURIComponent('https://lekhoa-kts.medium.com/feed'),
-    'https://api.codetabs.com/v1/proxy?quest=https://lekhoa-kts.medium.com/feed'
-  ];
-
-  var xmlText = null;
-  for (var i = 0; i < proxies.length; i++) {
-    try {
-      var res = await fetch(proxies[i], {signal: AbortSignal.timeout(8000)});
-      if (!res.ok) continue;
-      var raw = await res.text();
-      if (raw.trim().startsWith('{')) {
-        try { var j = JSON.parse(raw); raw = j.contents || raw; } catch(e){}
-      }
-      if (raw.includes('<item>') || raw.includes('<entry>')) { xmlText = raw; break; }
-    } catch(e) { continue; }
-  }
-
-  if (!xmlText) {
-    el.innerHTML = '<div style="text-align:center;padding:60px 0;color:var(--muted)">' +
-      '<a href="https://lekhoa-kts.medium.com" target="_blank" style="color:var(--gold);font-size:0.85rem">lekhoa-kts.medium.com ↗</a></div>';
+  el.innerHTML = '';
+  if (!ARTICLES.length) {
+    el.innerHTML = '<div class="loading-msg">New writing coming soon.</div>';
     return;
   }
-
-  var parser = new DOMParser();
-  var xml = parser.parseFromString(xmlText, 'text/xml');
-  var items = Array.from(xml.querySelectorAll('item'));
-  if (!items.length) items = Array.from(xml.querySelectorAll('entry'));
-
-  el.innerHTML = '';
-  items.forEach(function(item) {
-    var title = (item.querySelector('title')||{}).textContent||'Untitled';
-    var link  = (item.querySelector('link')||{}).textContent||'#';
-    if (!link || link.trim()==='') link = item.querySelector('link') ? item.querySelector('link').getAttribute('href') : '#';
-    var pubDate = (item.querySelector('pubDate')||item.querySelector('published')||{}).textContent||'';
-    var desc = (item.querySelector('description')||item.querySelector('summary')||{}).textContent||'';
-    desc = desc.replace(/<[^>]*>/g,'').trim().slice(0,220);
-    title = title.replace(/<!\[CDATA\[|\]\]>/g,'').trim();
-
-    var d = pubDate ? new Date(pubDate) : new Date();
-    var mon = d.toLocaleString('en',{month:'short'}).toUpperCase();
-    var yr  = d.getFullYear();
-
+  ARTICLES.forEach(function(a) {
+    var d = new Date(a.date + 'T00:00:00');
     var row = document.createElement('div');
     row.className = 'article-item';
-    row.innerHTML =
-      '<div class="article-date">' + mon + '<br>' + yr + '</div>' +
-      '<div><div class="article-title">' + title + '</div>' +
-      (desc ? '<div class="article-desc">' + desc + '…</div>' : '') + '</div>';
-    row.onclick = (function(u,t){ return function(){ openReader(u,t); }; })(link.trim(), title);
+    var date = document.createElement('div'); date.className = 'article-date';
+    date.textContent = isNaN(d) ? '' : d.toLocaleString('en', {month:'short'}).toUpperCase() + ' ' + d.getFullYear();
+    var wrap = document.createElement('div');
+    var t = document.createElement('div'); t.className = 'article-title'; t.textContent = a.title;
+    var sm = document.createElement('div'); sm.className = 'article-desc'; sm.textContent = a.summary || '';
+    var body = document.createElement('div'); body.className = 'article-body';
+    (a.body || []).forEach(function(par){ var p = document.createElement('p'); p.textContent = par; body.appendChild(p); });
+    wrap.append(t, sm, body);
+    row.append(date, wrap);
+    row.onclick = function(){ row.classList.toggle('open'); };
     el.appendChild(row);
   });
-
-  if (!items.length) el.innerHTML = '<div style="text-align:center;padding:60px 0;color:var(--muted)">No articles found</div>';
 }
-
-function openReader(url, title) {
-  window.open(url, '_blank');
-}
-
-function closeReader() {}
-
 
 // ── Cursor trail: small outlined squares drifting down ──
 (function(){
