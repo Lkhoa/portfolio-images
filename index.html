@@ -341,7 +341,7 @@
       <div class="cv-row">
         <span class="cv-year">2022 – 2024</span>
         <span class="cv-text">Lead Architect — GK Archi, Sài Gòn
-          <span class="cv-note">Royal Ninh Thuan Resort: led 6–12 architects from basic design to construction documents, coordinating MEP, structure and infrastructure consultants.</span></span>
+          <span class="cv-note">Royal Ninh Thuan Resort: led 6–12 architects from basic design to construction documents, coordinating MEP, structure and infrastructure consultants.<br>Also: Sophia Center, Rạch Giá · Destino apartments.</span></span>
       </div>
     </div>
 
@@ -388,6 +388,7 @@ function switchTab(name, btn) {
 // ── Slideshow (NO autoplay) ──
 var SS = {};
 
+var CAPTION_FIX = { 'Sophia': 'Sophia Center, Rạch Giá' };
 var CAPTION_VI = [['TONG THE','Masterplan'],['KHACH SAN','Hotel'],['NHA HANG','Restaurant'],['TRUNG TAM HOI NGHI','Convention centre'],['TIEP DON','Reception'],['HAU CAN','Back-of-house'],['BIET THU PRESIDENT','Presidential villa'],['BIET THU 1PN','1-bedroom villa'],['BIET THU 2PN','2-bedroom villa'],['BIET THU 3PN','3-bedroom villa'],['BIET THU 4PN','4-bedroom villa'],['SPA','Spa']];
 function niceName(n) {
   n = n.replace(/^\d+\s*/, '').replace(/\s+\d+$/, '').trim();
@@ -399,7 +400,8 @@ function niceName(n) {
       return label + (rest ? ((rest.length === 1 && !named) ? ', Zone ' + rest : ' ' + rest) : '');
     }
   }
-  return n.replace(/([a-z])([A-Z])/g, '$1 $2');
+  n = n.replace(/([a-z])([A-Z])/g, '$1 $2');
+  return CAPTION_FIX[n] || n;
 }
 
 function initSlideshow(id, slides) {
