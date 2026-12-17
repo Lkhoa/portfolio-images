@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lê Khoa — Architect</title>
+<title>Lê Khoa — Lead Architect · Design Manager</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -272,7 +272,7 @@
   </div>
 
   <footer>
-    <p>© 2025 Lê Khoa — Senior Architect, Đà Nẵng</p>
+    <p>© <span id="yr">2026</span> Lê Khoa — Lead Architect · Design Manager, Đà Nẵng</p>
     <a href="https://medium.com/@lekhoa-kts" target="_blank">Medium ↗</a>
   </footer>
 </div>
@@ -281,7 +281,7 @@
 <div id="tab-cv" class="tab-panel">
   <div class="cv-container">
     <h1 class="cv-name">Lê Khoa</h1>
-    <p class="cv-title">Architect · Đà Nẵng, Vietnam</p>
+    <p class="cv-title">Lead Architect · Design Manager · Đà Nẵng, Vietnam</p>
 
     <div class="cv-section">
       <h3 class="cv-section-title">Contact</h3>
@@ -564,6 +564,9 @@ function closeReader() {}
     if (P.length) requestAnimationFrame(tick); else { run = false; ctx.clearRect(0,0,innerWidth,innerHeight); }
   }
 })();
+
+// ── Footer year ──
+var yrEl = document.getElementById('yr'); if (yrEl) yrEl.textContent = new Date().getFullYear();
 
 // ── Init ──
 window.addEventListener('DOMContentLoaded', function() {
