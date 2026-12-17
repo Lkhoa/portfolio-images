@@ -92,7 +92,11 @@
   .info-value { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.55; }
   .scope-list { list-style: none; font-size: 0.82rem; color: var(--muted); line-height: 1.95; }
   .scope-list li::before { content: '— '; color: var(--gold); }
-  .info-split { grid-column: 1/-1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,320px),1fr)); gap: 28px 56px; padding-top: 16px; }
+  .pi-top { grid-column: 1/-1; display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 28px 0; }
+  .pi-cells { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); align-content: start; }
+  .pi-scope { padding-left: 40px; border-left: 1px solid rgba(184,147,90,0.2); }
+  .pi-resp { grid-column: 1/-1; padding-top: 28px; margin-top: 8px; border-top: 1px solid rgba(184,147,90,0.2); max-width: 980px; }
+  @media (max-width: 900px) { .pi-top { grid-template-columns: 1fr; } .pi-scope { padding-left: 0; border-left: none; } }
   .resp-list { list-style: none; font-size: 0.88rem; color: var(--ink-soft); line-height: 1.6; }
   .resp-list li { padding: 5px 0 5px 1.2em; text-indent: -1.2em; }
   .resp-list li::before { content: '— '; color: var(--gold); }
@@ -204,6 +208,8 @@
   <div class="slide-dots" id="dots-main"></div>
 
   <div class="project-info">
+    <div class="pi-top">
+    <div class="pi-cells">
     <div class="info-cell">
       <p class="info-label">Location</p>
       <p class="info-value">Ninh Thuận, Vietnam</p>
@@ -220,8 +226,8 @@
       <p class="info-label">Stage</p>
       <p class="info-value">Schematic Design — Permitted<br>Construction Docs — Zone A1</p>
     </div>
-    <div class="info-split">
-    <div>
+    </div>
+    <div class="pi-scope">
       <p class="info-label">Scope</p>
       <ul class="scope-list">
         <li>Hotel A1 — 170 rooms</li>
@@ -235,7 +241,8 @@
         <li>Wastewater treatment plant</li>
       </ul>
     </div>
-    <div>
+    </div>
+    <div class="pi-resp">
       <p class="info-label">My Responsibilities</p>
       <ul class="resp-list">
         <li>Led a team of 6–12 architects from basic design through construction documents</li>
@@ -246,7 +253,6 @@
         <li>Reviewed every drawing set and owned the final project data</li>
       </ul>
       <p class="decision"><span style="color:var(--gold)">Decision-making</span> — Proposed solutions to most design and coordination issues; final approval rested with the design director.</p>
-    </div>
     </div>
   </div>
 
@@ -396,8 +402,14 @@ function initSlideshow(id, slides) {
     div.innerHTML =
       '<img src="' + s.url + '" alt="' + s.name + '" loading="' + (i===0?'eager':'lazy') + '" ' +
       'data-name="' + s.name + '" ' +
-      'onerror="this.outerHTML=\'<div class=\\\"img-placeholder\\\"><span>\'+this.dataset.name+\'</span></div>\'">' +
+      '>' +
       '<div class="slide-caption"><div class="slide-name">' + s.name + '</div></div>';
+    var im = div.querySelector('img');
+    im.addEventListener('error', function(){
+      var ph = document.createElement('div'); ph.className = 'img-placeholder';
+      var sp = document.createElement('span'); sp.textContent = s.name; ph.appendChild(sp);
+      im.replaceWith(ph);
+    });
     track.appendChild(div);
 
     var dot = document.createElement('div');
