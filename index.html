@@ -92,6 +92,12 @@
   .info-value { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.55; }
   .scope-list { list-style: none; font-size: 0.82rem; color: var(--muted); line-height: 1.95; }
   .scope-list li::before { content: '— '; color: var(--gold); }
+  .info-split { grid-column: 1/-1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,320px),1fr)); gap: 28px 56px; padding-top: 16px; }
+  .resp-list { list-style: none; font-size: 0.88rem; color: var(--ink-soft); line-height: 1.6; }
+  .resp-list li { padding: 5px 0 5px 1.2em; text-indent: -1.2em; }
+  .resp-list li::before { content: '— '; color: var(--gold); }
+  .decision { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(184,147,90,0.2); }
+  .cv-note { display: block; font-size: 0.82rem; color: var(--muted); line-height: 1.6; margin-top: 4px; }
   .section-divider { height: 1px; background: linear-gradient(to right,transparent,rgba(184,147,90,0.3),transparent); margin: 0 40px 40px; }
   .section-heading { padding: 0 40px 24px; }
   .section-heading h3 { font-family: var(--font-display); font-size: clamp(1.4rem,3vw,2.2rem); font-weight: 400; color: var(--ink); }
@@ -208,13 +214,14 @@
     </div>
     <div class="info-cell">
       <p class="info-label">Team</p>
-      <p class="info-value">5 – 12 people</p>
+      <p class="info-value">6 – 12 architects</p>
     </div>
     <div class="info-cell">
       <p class="info-label">Stage</p>
       <p class="info-value">Schematic Design — Permitted<br>Construction Docs — Zone A1</p>
     </div>
-    <div class="info-cell" style="grid-column:1/-1;border-right:none;padding-top:16px;">
+    <div class="info-split">
+    <div>
       <p class="info-label">Scope</p>
       <ul class="scope-list">
         <li>Hotel A1 — 170 rooms</li>
@@ -227,6 +234,19 @@
         <li>Back-of-house facilities A &amp; B</li>
         <li>Wastewater treatment plant</li>
       </ul>
+    </div>
+    <div>
+      <p class="info-label">My Responsibilities</p>
+      <ul class="resp-list">
+        <li>Led a team of 6–12 architects from basic design through construction documents</li>
+        <li>Coordinated three consultants: MEP &amp; fire protection, structure, and infrastructure</li>
+        <li>Worked directly with the owner at every design stage</li>
+        <li>Presented the design to the Ministry of Construction and the national fire safety authority at each stage, and led the revisions they required</li>
+        <li>Designed the functional plans and directed the perspectives at each stage</li>
+        <li>Reviewed every drawing set and owned the final project data</li>
+      </ul>
+      <p class="decision"><span style="color:var(--gold)">Decision-making</span> — Proposed solutions to most design and coordination issues; final approval rested with the design director.</p>
+    </div>
     </div>
   </div>
 
@@ -302,11 +322,13 @@
       </div>
       <div class="cv-row">
         <span class="cv-year">2022</span>
-        <span class="cv-text">Design Manager — Novaland Group, Sài Gòn</span>
+        <span class="cv-text">Design Manager (client side) — Novaland Group, Sài Gòn
+          <span class="cv-note">Managed design and fit-out for the 2Bis Nguyễn Thị Minh Khai office building and the Novaland office villa on Trần Quốc Thảo. Hired to lead design management for Park Avenue, District 11, at the drawing-review stage before construction; the project was suspended when the group paused its developments.</span></span>
       </div>
       <div class="cv-row">
         <span class="cv-year">2022 – 2024</span>
-        <span class="cv-text">Lead Architect — GK Archi, Sài Gòn</span>
+        <span class="cv-text">Lead Architect — GK Archi, Sài Gòn
+          <span class="cv-note">Royal Ninh Thuan Resort: led 6–12 architects from basic design to construction documents, coordinating MEP, structure and infrastructure consultants.</span></span>
       </div>
     </div>
 
