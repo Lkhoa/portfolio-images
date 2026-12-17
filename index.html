@@ -93,10 +93,13 @@
   .scope-list { list-style: none; font-size: 0.82rem; color: var(--muted); line-height: 1.95; }
   .scope-list li::before { content: '— '; color: var(--gold); }
   .pi-top { grid-column: 1/-1; display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 28px 0; }
-  .pi-cells { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); align-content: start; }
+  .pi-cells { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 28px 32px; align-content: start; padding-right: 40px; }
+  .pi-cells .info-cell, .pi-cells .info-cell:first-child { padding: 0; border-right: none; }
+  .pi-cells .info-value { line-height: 1.65; }
+  .pi-cells .info-value span { white-space: nowrap; }
   .pi-scope { padding-left: 40px; border-left: 1px solid rgba(184,147,90,0.2); }
   .pi-resp { grid-column: 1/-1; padding-top: 28px; margin-top: 8px; border-top: 1px solid rgba(184,147,90,0.2); max-width: 980px; }
-  @media (max-width: 900px) { .pi-top { grid-template-columns: 1fr; } .pi-scope { padding-left: 0; border-left: none; } }
+  @media (max-width: 900px) { .pi-top { grid-template-columns: 1fr; } .pi-cells { padding-right: 0; } .pi-scope { padding-left: 0; border-left: none; } }
   .resp-list { list-style: none; font-size: 0.88rem; color: var(--ink-soft); line-height: 1.6; }
   .resp-list li { padding: 5px 0 5px 1.2em; text-indent: -1.2em; }
   .resp-list li::before { content: '— '; color: var(--gold); }
@@ -228,7 +231,7 @@
     </div>
     <div class="info-cell">
       <p class="info-label">Stage</p>
-      <p class="info-value">Schematic Design — Permitted<br>Construction Docs — Zone A1</p>
+      <p class="info-value">Schematic design <span style="color:var(--muted);font-size:0.82rem">· permitted</span><br>Construction docs <span style="color:var(--muted);font-size:0.82rem">· Zone A1</span></p>
     </div>
     </div>
     <div class="pi-scope">
