@@ -411,6 +411,7 @@ function initSwipe(id) {
 }
 
 // ── GitHub image loading ──
+var LOCAL_IMAGES = {"1_Royal_Ninh-Thuan": ["01-TONG THE 1.jpg", "02-TONG THE 2.jpg", "03-KHACH SAN A1.jpg", "04-KHACH SAN A1.jpg", "05-KHACH SAN A2.jpg", "06-KHACH SAN A2.jpg", "07-KHACH SAN B.jpg", "08-KHACH SAN B.jpg", "09-NHA HANG A1.jpg", "10-NHA HANG A1.jpg", "11-NHA HANG A2.jpg", "12-NHA HANG B.jpg", "13-NHA HANG B.jpg", "14-TRUNG TAM HOI NGHI.jpg", "15-TRUNG TAM HOI NGHI.jpg", "16-TIEP DON A.jpg", "17-TIEP DON B.jpg", "18-SPA A.jpg", "19-HAU CAN A.jpg", "20-BIET THU PRESIDENT A.jpg", "21-BIET THU 1PN A.jpg", "22-BIET THU 2PN A.jpg", "23-BIET THU 3PN A.jpg", "24-BIET THU PRESIDENT B.jpg", "25-BIET THU 2PN B.jpg", "26-BIET THU 3PN B.jpg", "27-BIET THU 4PN B.jpg"], "2_Others": ["00-Phan-Thiet-Hotel.jpg", "01-PlentyRoad-Melbourne.jpg", "02-GilbertRoad-Melbourne.jpg", "03-HimLam-International-School-1.jpg", "03-HimLam-International-School-2.jpg", "03-Western-tower-1.jpg", "04-Sophia-01.jpg", "04-Sophia-02.jpg", "05-XuyenA-hospital-1.jpg", "05-XuyenA-hospital-2.jpg", "05-cityland-Go-Vap-1.jpg", "05-cityland-Go-Vap-2.jpg", "06-Melosa-Khang-Dien-1.jpg", "06-Melosa-Khang-Dien-4.jpg", "07-AnhVan-Restaurant-1.jpg", "08-Satori-Water.jpg", "09-HL-Resort-1.jpg", "09-HL-Resort-2.jpg", "09-HL-Resort-3.jpg", "10-HL-VinhTuy-1.JPG", "10-HL-VinhTuy-2.jpg", "11-Nha-Be-Police_Station_1.jpg", "11-Nha-Be-Police_Station_2.jpg"]};
 var GH_USER = 'Lkhoa', GH_REPO = 'portfolio-images', GH_BRANCH = 'main';
 
 async function loadGithubFolder(folder, slideshowId) {
@@ -425,8 +426,11 @@ async function loadGithubFolder(folder, slideshowId) {
       .map(function(f){ return { url: f.download_url, name: f.name.replace(/\.[^.]+$/,'').replace(/[-_]/g,' ') }; });
     initSlideshow(slideshowId, images);
   } catch(e) {
-    console.warn('GitHub fetch:', e.message);
-    initSlideshow(slideshowId, null);
+    console.warn('GitHub fetch:', e.message, '- using local image list');
+    var local = (LOCAL_IMAGES[folder] || []).map(function(n){
+      return { url: folder + '/' + encodeURIComponent(n), name: n.replace(/\.[^.]+$/,'').replace(/[-_]/g,' ') };
+    });
+    initSlideshow(slideshowId, local.length ? local : null);
   }
 }
 
@@ -500,6 +504,44 @@ function openReader(url, title) {
 }
 
 function closeReader() {}
+
+
+// ── Cursor trail: small outlined squares drifting down ──
+(function(){
+  if (matchMedia('(hover:none), (prefers-reduced-motion: reduce)').matches) return;
+  var cv = document.createElement('canvas');
+  cv.setAttribute('aria-hidden','true');
+  cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999';
+  document.body.appendChild(cv);
+  var ctx = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2), P = [], lx = null, ly = null, run = false;
+  function size(){ cv.width = innerWidth*dpr; cv.height = innerHeight*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  size(); addEventListener('resize', size);
+  addEventListener('mousemove', function(e){
+    var x = e.clientX, y = e.clientY;
+    if (lx === null) { lx = x; ly = y; return; }
+    var d = Math.hypot(x-lx, y-ly);
+    if (d < 34) return;                      // spacing: one square per ~34px moved
+    lx = x; ly = y;
+    if (P.length > 18) P.shift();            // never more than ~18 on screen
+    P.push({ x:x, y:y, s:5+Math.random()*9, r:Math.random()*Math.PI,
+             vr:(Math.random()-.5)*.05, vx:(Math.random()-.5)*.5, vy:.3+Math.random()*.5, t:0,
+             life:55+Math.random()*30 });
+    if (!run) { run = true; requestAnimationFrame(tick); }
+  }, {passive:true});
+  function tick(){
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    for (var i = P.length-1; i >= 0; i--) {
+      var p = P[i]; p.t++; p.vy += .03; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      var k = 1 - p.t/p.life;
+      if (k <= 0) { P.splice(i,1); continue; }
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+      ctx.globalAlpha = .85*k; ctx.strokeStyle = "#c9a46a"; ctx.lineWidth = 1.2;
+      ctx.strokeRect(-p.s/2, -p.s/2, p.s, p.s);
+      ctx.restore();
+    }
+    if (P.length) requestAnimationFrame(tick); else { run = false; ctx.clearRect(0,0,innerWidth,innerHeight); }
+  }
+})();
 
 // ── Init ──
 window.addEventListener('DOMContentLoaded', function() {
