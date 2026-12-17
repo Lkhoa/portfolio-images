@@ -59,8 +59,8 @@
   .slideshow-wrapper { position: relative; width: 100%; overflow: hidden; background: #000; touch-action: pan-y; user-select: none; }
   .slideshow-track { display: flex; transition: transform 0.65s cubic-bezier(0.77,0,0.175,1); will-change: transform; }
   .slide { min-width: 100%; position: relative; }
-  .slide img { width: 100%; height: clamp(320px,58vw,680px); object-fit: contain; display: block; background: #000; }
-  .img-placeholder { width: 100%; height: clamp(320px,58vw,680px);
+  .slide img { width: 100%; height: clamp(210px,58vw,680px); object-fit: contain; display: block; background: #000; }
+  .img-placeholder { width: 100%; height: clamp(210px,58vw,680px);
     background: #111; display: flex; flex-direction: column;
     align-items: center; justify-content: center; color: var(--muted); gap: 12px; }
   .img-placeholder svg { width: 36px; height: 36px; opacity: 0.3; }
@@ -170,7 +170,11 @@
     .info-cell { border-right: none; padding-right: 0; }
     .section-divider { margin: 0 20px 32px; }
     .cv-container, .writing-container { padding: 48px 20px 60px; }
-    .cv-row { grid-template-columns: 80px 1fr; }
+    .cv-row { grid-template-columns: 92px 1fr; }
+    .cv-year { white-space: nowrap; font-size: 0.72rem; }
+    .info-cell, .info-cell:first-child { padding-left: 0; }
+    .slide-dots { gap: 5px; }
+    .dot { width: 6px; height: 6px; }
     .article-item { grid-template-columns: 1fr; gap: 4px; }
     .article-date { padding-top: 0; }
     footer { flex-direction: column; gap: 8px; text-align: center; }
@@ -381,7 +385,22 @@ function switchTab(name, btn) {
 // ── Slideshow (NO autoplay) ──
 var SS = {};
 
+var CAPTION_VI = [['TONG THE','Masterplan'],['KHACH SAN','Hotel'],['NHA HANG','Restaurant'],['TRUNG TAM HOI NGHI','Convention centre'],['TIEP DON','Reception'],['HAU CAN','Back-of-house'],['BIET THU PRESIDENT','Presidential villa'],['BIET THU 1PN','1-bedroom villa'],['BIET THU 2PN','2-bedroom villa'],['BIET THU 3PN','3-bedroom villa'],['BIET THU 4PN','4-bedroom villa'],['SPA','Spa']];
+function niceName(n) {
+  n = n.replace(/^\d+\s*/, '').replace(/\s+\d+$/, '').trim();
+  for (var i = 0; i < CAPTION_VI.length; i++) {
+    var k = CAPTION_VI[i][0];
+    if (n.toUpperCase().indexOf(k) === 0) {
+      var rest = n.slice(k.length).trim();
+      var label = CAPTION_VI[i][1], named = /^(Hotel|Restaurant)$/.test(label);
+      return label + (rest ? ((rest.length === 1 && !named) ? ', Zone ' + rest : ' ' + rest) : '');
+    }
+  }
+  return n.replace(/([a-z])([A-Z])/g, '$1 $2');
+}
+
 function initSlideshow(id, slides) {
+  if (slides) slides = slides.map(function(x){ return { url: x.url, name: niceName(x.name) }; });
   var track  = document.getElementById('track-' + id);
   var dotsEl = document.getElementById('dots-' + id);
   track.innerHTML = '';
