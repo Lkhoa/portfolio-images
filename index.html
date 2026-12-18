@@ -190,6 +190,8 @@
   .r-stat-v { font-family: var(--font-display); font-size: clamp(2.2rem,4.4vw,3.2rem); font-weight: 300; color: var(--gold); line-height: 1; white-space: nowrap; }
   .r-stat-l { font-family: var(--ui-vn); font-size: 0.86rem; color: var(--ink-soft); line-height: 1.55; }
   .r-stat-l small { display: block; margin-top: 6px; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .r-lead { padding-left: 20px; border-left: 1px solid rgba(184,147,90,0.35); }
+  .r-lead strong { font-weight: 500; color: var(--ink); }
   .r-quote { margin: 2.4em 0 2.4em -40px; padding: 4px 0 4px 36px; border-left: 2px solid var(--gold); font-family: var(--font-display); font-style: italic; font-size: clamp(1.45rem,2.6vw,1.95rem); font-weight: 300; line-height: 1.35; color: var(--ink); }
   .r-end { margin: 80px 0 0; text-align: center; }
   .r-orn { display: inline-flex; gap: 14px; margin-bottom: 40px; }
@@ -213,7 +215,9 @@
     .w-num { font-size: 3rem; }
     .r-layout { grid-template-columns: minmax(0,1fr); gap: 0; max-width: 760px; }
     .r-side { display: none; }
-    .r-quote { margin-left: 0; padding-left: 24px; }
+    .r-lead { padding-left: 20px; border-left: 1px solid rgba(184,147,90,0.35); }
+  .r-lead strong { font-weight: 500; color: var(--ink); }
+  .r-quote { margin-left: 0; padding-left: 24px; }
   }
   @media (max-width: 640px) {
     .writing-container { padding: 48px 20px 64px; }
@@ -560,6 +564,116 @@ async function loadGithubFolder(folder, slideshowId) {
 // A block is a paragraph string, {stat,label,src} or {quote}.
 var ARTICLES = [
  {
+  "slug": "gia-nha-khong-the-cao-mai",
+  "date": "2026-12-18",
+  "sources": [
+   {
+    "title": "Nhà Đầu Tư — Giá nhà đã gấp 20 lần thu nhập (05/2026)",
+    "url": "https://nhadautu.vn/gia-nha-da-gap-20-lan-thu-nhap-d105255.html"
+   },
+   {
+    "title": "CafeF — Thu nhập 40 triệu đồng mỗi tháng vẫn chật vật trả nợ mua nhà (12/2026)",
+    "url": "https://cafef.vn/thu-nhap-40-trieu-dong-moi-thang-van-chat-vat-tra-no-mua-nha-18826121410004529.chn"
+   },
+   {
+    "title": "Báo Văn Hóa — Khi thu nhập chạy sau giá nhà",
+    "url": "https://baovanhoa.vn/giac-mo-an-cu-ngay-cang-xa-voi-nguoi-tre-do-thi.html"
+   },
+   {
+    "title": "CafeLand — Bất động sản tiếp tục là lĩnh vực hút vốn tín dụng lớn",
+    "url": "https://cafeland.vn/tin-tuc/bat-dong-san-tiep-tuc-la-linh-vuc-hut-von-tin-dung-lon-152636.html"
+   },
+   {
+    "title": "Báo Đầu Tư — Tín dụng bất động sản: doanh nghiệp tăng vay, cá nhân thu hẹp",
+    "url": "https://baodautu.vn/tin-dung-bat-dong-san-doanh-nghiep-tang-vay-ca-nhan-thu-hep-d724045.html"
+   },
+   {
+    "title": "Báo Đầu Tư — Tín dụng bất động sản không siết nhưng chọn lọc",
+    "url": "https://baodautu.vn/tin-dung-bat-dong-san-khong-siet-nhung-chon-loc-d599713.html"
+   },
+   {
+    "title": "VnEconomy — Tín dụng và lãi suất thúc đẩy quá trình sàng lọc thị trường bất động sản",
+    "url": "https://vneconomy.vn/tin-dung-va-lai-suat-thuc-day-qua-trinh-sang-loc-thi-truong-bat-dong-san.htm"
+   },
+   {
+    "title": "Global Voices — Chinese couples divorce to dodge property tax (2013)",
+    "url": "https://globalvoices.org/2013/03/28/chinese-couples-divorcing-in-droves-to-avoid-property-tax-hike/"
+   },
+   {
+    "title": "China Daily — China's real estate market stabilizes with 2024 policy measures",
+    "url": "https://www.chinadaily.com.cn/a/202501/02/WS6776038aa310f1265a1d895a.html"
+   },
+   {
+    "title": "Asia Times — China's housing market free falls as buyers wait for floor prices (07/2026)",
+    "url": "https://asiatimes.com/2026/07/chinas-housing-market-free-falls-as-buyers-wait-for-floor-prices/"
+   }
+  ],
+  "vi": {
+   "kicker": "Tiểu luận",
+   "title": "Vì sao giá nhà không thể cao mãi",
+   "dek": "Tăng nhanh, đi ngang, giảm chậm hay giảm nhanh: không con đường nào cho phép giá nhà tiếp tục tăng như mười năm qua.",
+   "sections": [
+    {
+     "h": "Người trẻ không ngốc",
+     "blocks": [
+      "Thế hệ trước tin rằng cứ đi làm chăm chỉ, tiết kiệm đủ lâu thì sẽ có nhà. Người trẻ bây giờ đã tự làm phép tính đó và thấy nó không còn đúng. Đến cuối năm 2025, giá nhà ở Việt Nam đã gấp khoảng 20 lần thu nhập bình quân một năm. Nghĩa là không ăn không tiêu suốt hai mươi năm mới đủ tiền mua một căn nhà.",
+      {
+       "stat": "~20 lần",
+       "label": "giá nhà so với thu nhập bình quân một năm, cuối năm 2025",
+       "src": "ULI Asia Pacific Home Attainability Index 2025"
+      },
+      "Vì vậy, lối thoát mà người trẻ đang tìm không còn là đi làm chăm chỉ hơn, mà là bỏ đi. Họ học ngoại ngữ, tìm việc làm từ xa cho công ty nước ngoài, tìm học bổng, tìm cách định cư ở những nơi thu nhập ổn định hơn và ít bị phân biệt đối xử hơn ở Việt Nam. Người ở lại thì chấp nhận đi thuê: hiện có 55% người dưới 35 tuổi vẫn đang ở thuê.",
+      "Giá nhà quá cao, thu nhập quá thấp và đặc quyền sở hữu nhà đất đang chia xã hội làm hai. Một bên là những người đã có đất từ trước. Bên kia là những người có lẽ sẽ không bao giờ có. Sự chia rẽ này không ghi trên giấy tờ nào, nhưng nó nằm trong suy nghĩ của từng người trẻ khi họ cân nhắc có nên gắn bó lâu dài với nơi mình sinh ra hay không."
+     ]
+    },
+    {
+     "h": "Dòng tiền ưu ái bất động sản, phần còn lại chịu lãi suất cao",
+     "blocks": [
+      "Người dân ngày càng không giấu sự khó chịu khi nhìn vào cách dòng tiền đang chảy.",
+      "Đến tháng 2/2026, dư nợ tín dụng kinh doanh bất động sản đã lên tới 2,235 triệu tỷ đồng, tăng 11,7% so với cuối năm 2025. Người mua nhà để ở thì chùn tay vì lãi vay và giá nhà đều cao, trong khi các doanh nghiệp bất động sản vẫn tiếp tục vay mạnh. Riêng 4 tháng đầu năm 2026, doanh nghiệp bất động sản phát hành gần 40.000 tỷ đồng trái phiếu, chiếm 51% tổng lượng phát hành của cả thị trường.",
+      {
+       "stat": "51%",
+       "label": "tổng lượng trái phiếu doanh nghiệp phát hành 4 tháng đầu năm 2026 thuộc về doanh nghiệp bất động sản",
+       "src": "Báo Đầu Tư, 2026"
+      },
+      "Ở phía người đi vay bình thường, lãi suất đã lên mức khủng hoảng. Từ cuối tháng 10/2025, lãi vay mua nhà tăng mạnh. Sau giai đoạn ưu đãi, nhiều ngân hàng tính 12–14%/năm, có lúc lên tới 16%/năm. Doanh nghiệp sản xuất nhỏ cũng phải chịu mặt bằng lãi suất cao như vậy, trong khi sức mua thì yếu.",
+      "Hậu quả không chỉ nằm trên sổ sách của ngân hàng. Doanh nghiệp nhỏ đóng cửa thì người lao động mất việc. Người trẻ dành hơn nửa thu nhập để trả góp một căn hộ thì không còn tiền tiêu, cũng không dám sinh con. Mỗi người đều tự thấy điều đó qua túi tiền của chính mình, và sự bất mãn cứ thế tích tụ."
+     ]
+    },
+    {
+     "h": "Chế độ sẽ gặp vấn đề nếu không hạ được giá nhà",
+     "blocks": [
+      "Trước đây, giá nhà tăng có thể là một cách làm dịu xã hội. Người có tài sản thấy mình giàu lên. Nền kinh tế dựa vào bất động sản thì có con số tăng trưởng đẹp trên báo cáo. Khi đa số còn tin rằng sớm muộn mình cũng mua được nhà, không ai đòi hỏi gì nhiều.",
+      "Bây giờ thì khác. Một thế hệ không mua nổi nhà, không tin vào chuyện làm việc chăm chỉ, và chỉ mong rời đi, là một thế hệ không còn gắn bó với hệ thống đang vận hành. Vì vậy, giá nhà cao không còn là chuyện của thị trường, mà là chuyện tồn vong của chế độ.",
+      "Thử nhìn từng con đường.",
+      {
+       "lead": "Giá tiếp tục tăng nhanh.",
+       "text": "Người trẻ bỏ đi nhanh hơn, bất mãn tích tụ nhanh hơn. Ai không đi được thì buông xuôi. Ở Trung Quốc, giới trẻ đã có phong trào \"nằm ngửa\": không phấn đấu, không mua nhà, không kết hôn. Nhiều người còn cho rằng sinh con trong hoàn cảnh này là một tội ác với chính đứa trẻ. Một xã hội mà người trẻ không muốn có con là một xã hội đang tự cạn dần từ bên trong. Đây là con đường chết sớm nhất."
+      },
+      {
+       "lead": "Giá đi ngang.",
+       "text": "Nghe thì có vẻ an toàn. Nhưng thu nhập bình quân hiện chỉ tăng khoảng 9% mỗi năm, nên phải mất khoảng mười sáu năm giá nhà mới về mức người bình thường mua được. Một thế hệ không chờ được mười sáu năm."
+      },
+      {
+       "lead": "Giá giảm chậm.",
+       "text": "Rút ngắn được vài năm, nhưng vẫn phải chờ hơn một thập kỷ. Trong lúc đó, người có điều kiện đã đi, người ở lại thì mất kiên nhẫn và mất cả hy vọng."
+      },
+      {
+       "lead": "Giá giảm nhanh.",
+       "text": "Ngân hàng, ngân sách địa phương và tài sản của hàng triệu gia đình cùng lúc bị sốc. Trung Quốc đã đi con đường này, và đến giờ vẫn chưa thoát ra được."
+      },
+      {
+       "quote": "Một xã hội mà người trẻ không muốn có con là một xã hội đang tự cạn dần từ bên trong."
+      },
+      "Không con đường nào dễ chịu. Nhưng có một điều chắc chắn: không con đường nào cho phép giá nhà tiếp tục tăng nhanh. Ai còn đặt cược vào điều đó, dù là nhà đầu cơ hay người làm chính sách, đang đặt cược vào con đường duy nhất không có lối ra.",
+      "Và chỉ hạ giá thôi thì chưa đủ. Năm 2013, Trung Quốc nâng thuế khi bán căn nhà thứ hai từ 1–2% lên 20%. Kết quả là nhiều cặp vợ chồng làm thủ tục ly hôn giả, để mỗi người đứng tên một căn và bán nhà mà không phải chịu mức thuế đó. Đến khi thị trường sập, chính quyền lại phải gỡ gần hết các hạn chế: tới cuối năm 2024, mọi thành phố đã bỏ hạn chế mua nhà, trừ Bắc Kinh, Thượng Hải, Thâm Quyến và một phần Hải Nam. Giá nhà ở đó nay đã về lại mức của năm 2016, vậy mà người mua vẫn tiếp tục rút lui, và nhiều gia đình hoãn mua nhà vô thời hạn. Lý do rất đơn giản: tiền ăn ở, sinh hoạt hằng tháng còn chật vật, thì lấy đâu ra tiền mua nhà, dù giá đã thấp hơn."
+     ]
+    }
+   ],
+   "closing": "Con đường duy nhất có lối ra là giá nhà giảm có kiểm soát, đồng thời thu nhập tăng thật sự. Muốn vậy, dòng tiền phải được chuyển từ đất sang sản xuất và con người. Đó cũng là con đường khó nhất, vì nó buộc những người đang hưởng lợi từ giá nhà cao phải chịu thiệt. Nhưng nếu không đi con đường đó, thì ba con đường còn lại đều dẫn về cùng một chỗ."
+  }
+ },
+ {
   "slug": "ai-and-vietnamese-architecture",
   "date": "2026-12-18",
   "sources": [
@@ -665,7 +779,7 @@ function wPad(n) { return (n < 10 ? '0' : '') + n; }
 function wDate(a, lang) { var d = new Date(a.date + 'T00:00:00'); return isNaN(d) ? '' : d.toLocaleDateString(WT[lang].locale, { month: 'long', year: 'numeric' }); }
 function wMinutes(v, lang) {
   var txt = v.dek + ' ' + v.closing;
-  v.sections.forEach(function(s){ s.blocks.forEach(function(b){ if (typeof b === 'string') txt += ' ' + b; }); });
+  v.sections.forEach(function(s){ s.blocks.forEach(function(b){ if (typeof b === 'string') txt += ' ' + b; else if (b.lead) txt += ' ' + b.text; }); });
   return Math.max(1, Math.round(txt.split(/\s+/).length / (lang === 'vi' ? 300 : 230)));
 }
 function wMeta(cls, items) { var m = wEl('div', cls); items.forEach(function(t){ if (t) m.appendChild(wEl('span', null, t)); }); return m; }
@@ -736,6 +850,7 @@ function openArticle(slug, noScroll) {
       if (typeof b === 'string') sec.appendChild(wEl('p', null, b));
       else if (b.stat) { var st = wEl('figure', 'r-stat'), lb = wEl('figcaption', 'r-stat-l', b.label); lb.appendChild(wEl('small', null, b.src)); st.append(wEl('div', 'r-stat-v', b.stat), lb); sec.appendChild(st); }
       else if (b.quote) sec.appendChild(wEl('blockquote', 'r-quote', b.quote));
+      else if (b.lead) { var lp = wEl('p', 'r-lead'); lp.append(wEl('strong', null, b.lead), document.createTextNode(' ' + b.text)); sec.appendChild(lp); }
     });
     body.appendChild(sec);
     var li = wEl('li'), lk = wEl('a'); lk.href = '#' + id; lk.dataset.sec = id;
@@ -782,6 +897,13 @@ function wProgress() {
   p.style.width = Math.max(0, Math.min(1, -r.top / (total > 0 ? total : 1) + 0.02)) * 100 + '%';
 }
 addEventListener('scroll', wProgress, { passive: true });
+addEventListener('hashchange', function(){
+  var m = location.hash.match(/^#writing(?:\/(.+))?$/);
+  if (!m) return;
+  var wb = document.querySelector(".nav-tabs button[onclick*='writing']");
+  if (wb && !document.getElementById('tab-writing').classList.contains('active')) switchTab('writing', wb);
+  if (m[1] && m[1] !== W.open) openArticle(m[1]); else if (!m[1] && W.open) renderIndex();
+});
 
 // ── Cursor trail: small outlined squares drifting down ──
 (function(){
