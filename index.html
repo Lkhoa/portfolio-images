@@ -6,7 +6,7 @@
 <title>Lê Khoa — Lead Architect · Design Manager</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500;700&family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;1,7..72,300&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500;700&family=Be+Vietnam+Pro:wght@200;300;400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -127,7 +127,14 @@
   .cv-plain { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.8; }
 
   /* ── WRITING ── */
-  #tab-writing { --serif-text: 'Literata', Georgia, serif; --ui-vn: 'Be Vietnam Pro', 'DM Sans', system-ui, sans-serif; }
+  #tab-writing { --ui-vn: 'Be Vietnam Pro', system-ui, sans-serif; --serif-text: var(--ui-vn); --font-display: var(--ui-vn); }
+  #tab-writing em, #tab-writing .r-dek, #tab-writing .r-quote { font-style: normal; }
+  #tab-writing .w-title, #tab-writing .r-title { font-weight: 300; letter-spacing: -0.025em; }
+  #tab-writing .w-head h2 { font-weight: 200; letter-spacing: -0.03em; }
+  #tab-writing .r-sec-h h3 { font-weight: 400; letter-spacing: -0.015em; }
+  #tab-writing .r-body { font-size: 1rem; line-height: 1.85; font-weight: 400; }
+  #tab-writing .r-dek, #tab-writing .r-closing, #tab-writing .r-quote { font-weight: 300; }
+  #tab-writing .w-num, #tab-writing .r-stat-v { font-weight: 200; }
   .writing-container { max-width: 1080px; margin: 0 auto; padding: 72px 40px 96px; }
 
   /* Index */
@@ -565,6 +572,31 @@ async function loadGithubFolder(folder, slideshowId) {
 // A block is a paragraph string, {stat,label,src} or {quote}.
 var ARTICLES = [
  {
+  "slug": "vai-kinh-nghiem-quan-ly",
+  "date": "2026-12-18",
+  "sources": [],
+  "vi": {
+   "kicker": "Ghi chép",
+   "title": "Vài kinh nghiệm quản lý",
+   "dek": "",
+   "sections": [
+    {
+     "h": "",
+     "blocks": [
+      "Lúc tuyển, chỉ cần người đó chịu làm và chịu trách nhiệm. Hầu hết người đi làm đều ổn, miễn là họ chịu hòa nhập và đón nhận công việc. Portfolio thì giờ đại học có hẳn môn dạy làm, AI lại làm giúp, nên cuốn nào cũng đẹp như nhau. Càng xem càng khó chọn. Thay vì vậy, cho làm thử một việc thật trong vài ngày. Cách một người xử lý chỗ chưa rõ, hỏi lại hay tự đoán, nói lên nhiều hơn mọi bản vẽ đẹp.",
+      "Với sếp, chủ đầu tư hay khách hàng, thái độ có thể đúng nguyên tắc. Nhưng với mọi người trong nhóm thì phải thoải mái, để có chuyện gì khó xử là họ báo ngay, không giấu. Lỗi báo sớm sửa mất vài giờ. Lỗi bị giấu thì thường được phát hiện vào lúc đẹp nhất: trên công trường, trước mặt chủ đầu tư. Thất bại lớn nhất của một nhóm là khi gặp vấn đề nan giải, người ta không đem ra bàn mà lặng lẽ tự xử, rồi chôn rác dưới thảm.",
+      "Công ty không cho nghỉ liền cuối tuần với đầu tuần, nhưng nhân viên xin thì vẫn duyệt. Một kỳ nghỉ trọn vẹn giúp người ta dứt ra khỏi thứ đang ám ảnh trong đầu, nhìn lại toàn cảnh và quay lại làm tốt hơn, nhất là với công việc sáng tạo. Mà người trẻ bây giờ, không cho nghỉ thì tự nhiên sáng thứ Hai lại bệnh, lại hư xe, lại có đám giỗ. Đằng nào cũng nghỉ, thà cho nghỉ đàng hoàng. Đổi lại, việc đã nhận thì phải ổn, deadline đã hứa thì ráng làm, và không nói dối.",
+      "Triệt tiêu việc giấu nghề và giấu thông tin. Phần lớn kinh nghiệm có thể học trong vài tuần, vài tháng nếu có người chỉ. Cái gọi là bí kíp của người đi trước, mở ra xem thì nhiều khi chỉ là biết trước người khác vài thông tin.",
+      "Những công ty cho nghỉ thứ Bảy thường làm ra việc nhiều hơn những nơi bắt làm thứ Bảy. Thứ Bảy bị bắt đi làm thì người ta có mặt, nhưng đầu óc đã đi nghỉ ngơi từ sáng. Mà có giao việc vào thứ Bảy cũng phí, vì sáng thứ Hai họp hành xong, kiểu gì cũng phải cập nhật lại nhiều thứ. Bản thân tôi cũng thường đổi ý sau hai ngày nghỉ.",
+      "Không thích tụ tập họp hành hay nhậu nhẹt mà không giải quyết được gì. Nên tôi thường sắp xếp sao cho vắng mình một hai ngày mà mọi việc vẫn chạy. Vắng một tuần mà vẫn ổn thì tuyệt, nhưng chưa làm được, vì ngành này mà vắng mặt ở buổi họp thì việc đẻ ra còn nhiều hơn là không nghỉ.",
+      "Không biết các sếp già có nhận ra người trẻ đã khác xưa nhiều chưa. Lời hứa thăng tiến, tăng lương, cải thiện môi trường làm việc giờ nghe giống quảng cáo dầu gội. Ai muốn lên chức, lương cao hơn thì nghỉ, đi tìm chỗ khác cho nhanh. Ở lại đòi lên, nếu được thì kỳ vọng của sếp cũng lên theo, mà lên nhanh hơn lương. Không đáng. Vậy nên thấy ai thiện chiến, ngoài đãi ngộ, còn phải tính đường thay thế được họ. Một quy trình có AI ở trung tâm, nơi mọi hồ sơ, quyết định và lịch sử dự án đều được lưu lại và tra cứu được, sẽ giúp người mới bắt nhịp nhanh hơn, và người ra đi cũng không mang theo nửa cái dự án trong đầu."
+     ]
+    }
+   ],
+   "closing": ""
+  }
+ },
+ {
   "slug": "gia-nha-khong-the-cao-mai",
   "date": "2026-12-18",
   "sources": [
@@ -811,7 +843,7 @@ function renderIndex() {
     var meta = wMeta('w-meta', [v.kicker, wDate(a, W.lang), wMinutes(v, W.lang) + ' ' + WT[W.lang].min]);
     var t = wEl('h3', 'w-title'); t.appendChild(wEl('span', null, v.title));
     var go = wEl('div', 'w-read', WT[W.lang].read + ' '); go.appendChild(wEl('i'));
-    mid.append(meta, t, wEl('p', 'w-dek', v.dek), go);
+    mid.append(meta, t); if (v.dek) mid.appendChild(wEl('p', 'w-dek', v.dek)); mid.appendChild(go);
     var toc = wEl('ol', 'w-toc');
     v.sections.forEach(function(s, j){ if (!s.h) return; var it = wEl('li'); it.append(wEl('b', null, wPad(j+1)), wEl('span', null, s.h)); toc.appendChild(it); });
     card.append(wEl('div', 'w-num', wPad(ARTICLES.length - i)), mid); if (toc.children.length) card.appendChild(toc);
@@ -837,7 +869,7 @@ function openArticle(slug, noScroll) {
 
   var hero = wEl('header', 'r-hero');
   var by = wEl('div', 'r-by'); by.append(wEl('i'), wEl('strong', null, 'Lê Khoa'), document.createTextNode(L.by));
-  hero.append(wMeta('r-kicker', [v.kicker, wDate(a, W.lang), wMinutes(v, W.lang) + ' ' + L.min]), wEl('h1', 'r-title', v.title), wEl('p', 'r-dek', v.dek), by);
+  hero.append(wMeta('r-kicker', [v.kicker, wDate(a, W.lang), wMinutes(v, W.lang) + ' ' + L.min]), wEl('h1', 'r-title', v.title)); if (v.dek) hero.appendChild(wEl('p', 'r-dek', v.dek)); hero.appendChild(by);
 
   var lay = wEl('div', 'r-layout');
   var side = wEl('aside', 'r-side'), nav = wEl('ul', 'r-nav');
@@ -862,7 +894,7 @@ function openArticle(slug, noScroll) {
   });
   var end = wEl('div', 'r-end'), orn = wEl('div', 'r-orn'); orn.append(wEl('i'), wEl('i'), wEl('i'));
   var sign = wEl('div', 'r-sign'); sign.append(wEl('strong', null, 'Lê Khoa'), document.createTextNode(' — ' + wDate(a, W.lang)));
-  end.append(orn, wEl('p', 'r-closing', v.closing), sign);
+  end.appendChild(orn); if (v.closing) end.appendChild(wEl('p', 'r-closing', v.closing)); end.appendChild(sign);
   if (a.sources && a.sources.length) {
     var src = wEl('div', 'r-src'), ol = wEl('ol'); src.appendChild(wEl('h4', null, L.sources));
     a.sources.forEach(function(s){ var li = wEl('li'), x = wEl('a', null, s.title); x.href = s.url; x.target = '_blank'; x.rel = 'noopener'; li.appendChild(x); ol.appendChild(li); });
