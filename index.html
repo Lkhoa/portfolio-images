@@ -134,35 +134,30 @@
   .w-head { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 40px; align-items: end; padding-bottom: 40px; border-bottom: 1px solid rgba(184,147,90,0.25); }
   .w-head h2 { font-family: var(--font-display); font-size: clamp(2.6rem,6vw,4.6rem); font-weight: 300; line-height: 1; color: var(--ink); letter-spacing: -0.01em; }
   .w-head h2 em { font-style: italic; color: var(--gold); }
-  .w-head p { font-size: 0.92rem; color: var(--muted); line-height: 1.7; max-width: 380px; justify-self: end; }
+  .w-head p { font-family: var(--ui-vn); font-size: 0.92rem; color: var(--muted); line-height: 1.7; max-width: 380px; justify-self: end; }
   .w-list { list-style: none; }
   .w-card { display: grid; grid-template-columns: 120px minmax(0,1fr) 220px; gap: 40px; padding: 48px 0; border-bottom: 1px solid rgba(184,147,90,0.15); cursor: pointer; text-decoration: none; color: inherit; position: relative; }
   .w-num { font-family: var(--font-display); font-size: 4.2rem; font-weight: 300; line-height: .9; color: transparent; -webkit-text-stroke: 1px rgba(184,147,90,0.7); transition: color .4s; }
   .w-card:hover .w-num { color: rgba(184,147,90,0.18); }
-  .w-meta { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .w-meta { font-family: var(--ui-vn); font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; display: flex; gap: 14px; flex-wrap: wrap; }
   .w-meta span + span::before { content: '·'; margin-right: 14px; color: var(--muted); }
   .w-title { font-family: var(--font-display); font-size: clamp(1.7rem,3.4vw,2.7rem); font-weight: 400; line-height: 1.12; color: var(--ink); margin-bottom: 16px; }
   .w-title span { background: linear-gradient(var(--gold),var(--gold)) 0 100%/0 1px no-repeat; transition: background-size .5s cubic-bezier(.2,.7,.2,1); }
   .w-card:hover .w-title span { background-size: 100% 1px; }
   .w-dek { font-family: var(--serif-text); font-size: 1rem; font-weight: 300; color: var(--ink-soft); line-height: 1.7; max-width: 600px; }
-  .w-read { margin-top: 24px; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); display: inline-flex; align-items: center; gap: 10px; }
+  .w-read { margin-top: 24px; font-family: var(--ui-vn); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); display: inline-flex; align-items: center; gap: 10px; }
   .w-read i { display: inline-block; width: 28px; height: 1px; background: var(--gold); transition: width .35s; }
   .w-card:hover .w-read i { width: 48px; }
   .w-toc { list-style: none; border-left: 1px solid rgba(184,147,90,0.2); padding-left: 20px; align-self: start; margin-top: 30px; }
   .w-toc li { font-family: var(--serif-text); font-size: 0.8rem; color: var(--muted); line-height: 1.45; padding: 5px 0; display: grid; grid-template-columns: 22px 1fr; }
   .w-toc li b { font-family: var(--font-display); font-weight: 400; color: var(--gold); font-size: 0.9rem; }
-  .w-langs { display: inline-flex; gap: 6px; }
-  .w-langs em { font-style: normal; border: 1px solid rgba(184,147,90,0.4); padding: 1px 6px; border-radius: 2px; letter-spacing: 0.1em; }
 
   /* Reader */
   .w-progress { position: fixed; top: var(--nav-h); left: 0; height: 2px; width: 0; background: var(--gold); z-index: 99; transition: width .1s linear; }
   .r-bar { max-width: 1080px; margin: 0 auto; padding: 28px 40px 0; display: flex; justify-content: space-between; align-items: center; }
-  .r-back { background: none; border: none; cursor: pointer; font-family: var(--font-body); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); display: inline-flex; align-items: center; gap: 10px; transition: color .2s; }
+  .r-back { background: none; border: none; cursor: pointer; font-family: var(--ui-vn); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); display: inline-flex; align-items: center; gap: 10px; transition: color .2s; }
   .r-back:hover { color: var(--ink); }
   .r-back i { display: inline-block; width: 22px; height: 1px; background: currentColor; }
-  .r-lang { display: inline-flex; border: 1px solid rgba(184,147,90,0.35); border-radius: 2px; overflow: hidden; }
-  .r-lang button { background: none; border: none; cursor: pointer; font-family: var(--font-body); font-size: 0.7rem; letter-spacing: 0.14em; color: var(--muted); padding: 7px 14px; transition: background .2s, color .2s; }
-  .r-lang button.on { background: var(--gold); color: #1a1a1a; }
   .r-hero { max-width: 1080px; margin: 0 auto; padding: 72px 40px 56px; background: linear-gradient(rgba(184,147,90,0.25),rgba(184,147,90,0.25)) 50% 100%/calc(100% - 80px) 1px no-repeat; }
   .r-kicker { font-family: var(--ui-vn); font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; display: flex; gap: 14px; flex-wrap: wrap; }
   .r-kicker span + span::before { content: '·'; margin-right: 14px; color: var(--muted); }
@@ -206,7 +201,7 @@
   .r-sign strong { color: var(--ink); font-weight: 500; }
   .r-src { margin-top: 72px; padding-top: 28px; border-top: 1px solid rgba(184,147,90,0.2); text-align: left; }
   .r-src h4 { font-family: var(--ui-vn); font-size: 0.64rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin-bottom: 14px; }
-  .r-src ol { padding-left: 1.2em; font-family: var(--font-body); font-size: 0.8rem; line-height: 1.7; color: var(--muted); }
+  .r-src ol { padding-left: 1.2em; font-family: var(--ui-vn); font-size: 0.8rem; line-height: 1.7; color: var(--muted); }
   .r-src a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid rgba(184,147,90,0.35); }
   .r-src a:hover { color: var(--gold); }
   .r-foot { max-width: 1080px; margin: 0 auto; padding: 24px 40px 96px; display: flex; justify-content: center; }
@@ -561,7 +556,7 @@ async function loadGithubFolder(folder, slideshowId) {
 }
 
 // ── Writing: articles live in this file (no Medium — it is blocked by some Vietnamese ISPs) ──
-// Each article: { slug, date, sources:[{title,url}], en:{kicker,title,dek,sections:[{h,blocks:[...]}],closing}, vi:{...} }
+// Each article: { slug, date, sources:[{title,url}], vi:{kicker,title,dek,sections:[{h,blocks:[...]}],closing} }
 // A block is a paragraph string, {stat,label,src} or {quote}.
 var ARTICLES = [
  {
@@ -569,95 +564,22 @@ var ARTICLES = [
   "date": "2026-12-18",
   "sources": [
    {
-    "title": "RIBA — AI Report 2026: AI adoption reaches tipping point across UK architecture",
+    "title": "RIBA — Báo cáo AI 2026 về ngành kiến trúc Anh",
     "url": "https://www.riba.org/news/ai-adoption-reaches-tipping-point-across-uk-architecture/"
    },
    {
-    "title": "Stateline — Cities turn to AI to speed housing permitting (Aug 2026)",
+    "title": "Stateline — Các thành phố Mỹ dùng AI để rút ngắn cấp phép xây dựng nhà ở (08/2026)",
     "url": "https://stateline.org/2026/08/20/cities-turn-to-ai-to-speed-housing-permitting/"
    },
    {
-    "title": "Building and Construction Authority, Singapore — CORENET X",
+    "title": "Cục Xây dựng Singapore (BCA) — Hệ thống CORENET X",
     "url": "https://www1.bca.gov.sg/regulatory-info/building-control/corenet-x"
    },
    {
-    "title": "RIBA Journal — Lessons from China: how clients are getting ahead with AI (Nov 2026)",
+    "title": "RIBA Journal — Chủ đầu tư Trung Quốc và Hồng Kông đang dùng AI ra sao (11/2026)",
     "url": "https://www.ribaj.com/intelligence/how-architects-clients-are-using-ai-china-hong-kong/"
    }
   ],
-  "en": {
-   "kicker": "Essay",
-   "title": "My predictions for Vietnamese architecture in the age of AI",
-   "dek": "Five shifts I expect over the coming decade, from what an image is worth to who approves the drawings.",
-   "sections": [
-    {
-     "h": "Images and concepts are returning to their real value",
-     "blocks": [
-      "AI is making images, concepts and renderings far cheaper: work that used to take weeks now takes minutes. I don't think they are losing value. They are settling back to what they were really worth, and this is probably only the first step.",
-      "Next, aesthetics, function (especially in repetitive building types), design philosophy and style may also be learned by AI, and in the long run done better. For now, not quite: in the Royal Institute of British Architects' 2026 survey, fewer than 17% of respondents said their designs were better because of AI. But if that day comes, the important question will probably be who understands the client best, and who finds the answer the client did not yet know they needed.",
-      {
-       "stat": "< 17%",
-       "label": "of UK architects say their designs are better because of AI",
-       "src": "RIBA AI Report 2026"
-      },
-      "For property developers, this opens a different way of thinking. The long-term challenge may no longer be building fast and in volume to turn over borrowed capital, but creating places people genuinely want to live in, stay in, and are willing to pay for."
-     ]
-    },
-    {
-     "h": "The staffing pyramid may narrow at the base",
-     "blocks": [
-      "A design office usually looks like a pyramid: a few lead designers at the top, and below them many young architects modelling, detailing and revising drawings. The base of the pyramid is also where young people learn the profession.",
-      "AI does the work at the base faster and more cheaply, so a firm may need fewer people for the same volume of drawings. The efficiency is easy to understand, but it leaves a question I have not yet seen fully answered: if young people get fewer chances to do the groundwork, where will the lead architects of ten years from now be trained?",
-      "In the UK, the trend is already visible. In a single year, the share of practices using AI on most projects rose from 59% to 74%. According to RIBA, 59% of practices expect AI to lead to staff reductions, and 61% worry that newcomers will find it harder to gain experience.",
-      {
-       "stat": "59% → 74%",
-       "label": "UK practices using AI on most projects, 2025 → 2026",
-       "src": "RIBA AI Report 2026"
-      },
-      "My guess is that the profession may split in two directions. On one side, small, lean studios where a few people work alongside AI. On the other, offices that keep the large-team model and will need to find ways to stay competitive on price.",
-      "This transition will be hard to get through without difficulty. Many young architects, draughtspeople and visualisers earn their living from exactly the work AI is getting better at. Before the industry finds a new balance, there will likely be a period of unemployment, career changes and price competition."
-     ]
-    },
-    {
-     "h": "The bottleneck may move to approvals and regulation",
-     "blocks": [
-      "AI helps a set of drawings get finished many times faster. But in Vietnam, a project's timeline has never sat mainly at the drawing board. It sits in planning, appraisal, fire safety, and rounds of comments and revisions that stretch over months.",
-      "Once drawing time shrinks, approval becomes the visible bottleneck. Value may then shift towards people who understand the codes, know what the appraisal authorities need, and can steer a scheme so it goes smoothly from the start.",
-      "Some places have already taken this step. Several cities in the United States and Canada use AI to check permit applications before they are submitted. In Honolulu, review cycles for one- and two-family homes fell from an average of 3.4 to 1.4. Singapore goes further: submissions are made as BIM models in a national format, so the system checks them against the codes before an officer reviews them.",
-      {
-       "stat": "3.4 → 1.4",
-       "label": "average permit review cycles for 1–2 family homes in Honolulu, after AI pre-screening",
-       "src": "Stateline, 2026"
-      },
-      "I believe that sooner or later, Vietnamese authorities will also adopt AI as a main tool for reviewing drawings. Compliance will then become much clearer and easier, and the grey areas will gradually shrink.",
-      "Even so, grey areas have more than one source. Those that come from unclear codes, AI can help narrow. Those that come from how the system operates and who holds discretion need institutional change, not only new tools. AI also needs submissions as standardised data, while most submissions here are still PDF drawings. Even Singapore, which began digitising approvals in 2001, adjusted its timeline for smaller projects this year. So I think in Vietnam this may take longer than I would hope."
-     ]
-    },
-    {
-     "h": "Design fees may diverge, and signatures will hold their value for a while",
-     "blocks": [
-      "Design fees in Vietnam are already low relative to the effort involved. AI may push prices down further on work that is easy to standardise: townhouses, standard housing types, repetitive buildings.",
-      "What AI cannot yet replace is signing off and taking responsibility. The law still requires a licensed architect to put their name on the drawings, and clients still need someone to talk to when something goes wrong. So the work tied to responsibility will probably hold its value for a while.",
-      "Perhaps not for long. AI's ability to analyse codes and standards is improving very quickly. My guess is that in about ten years, a building that has not been reviewed by AI will be seen as a draft."
-     ]
-    },
-    {
-     "h": "Developers will do more in-house",
-     "blocks": [
-      "Once the tools are strong enough, developers will not need to outsource everything. A small in-house team, a few people who know the profession working with AI, can produce feasibility studies, early schemes, and even review consultants' drawings. In Hong Kong and several major cities in mainland China, many developers have already begun building AI capability in-house.",
-      "Still, having the tools is not quite enough. What developers need is people who can use those tools to make decisions: which scheme is worth pursuing, which drawings need another look, which costs are growing without anyone noticing.",
-      {
-       "quote": "Consultants are brought in to develop an idea that is already clear, rather than guess at it over many rounds of revisions."
-      },
-      "That is why I think design management, often seen as a coordinating role in the middle, will become increasingly important. The person in this role does not need to be the best at drawing, but does need to understand enough to judge the work of both AI and consultants.",
-      "There is a challenge people outside the industry rarely see: on the developer's side, the hardest part is often not the drawing but understanding what leadership has in mind. It usually takes many rounds of options, and relies heavily on the design firm, because an in-house design management team rarely presents ideas as fluently as a specialist practice.",
-      "That is now changing. Developers can sketch their initial ideas and estimate costs and returns before they engage designers and contractors. Consultants are then brought in to develop an idea that is already clear, rather than guess at it over many rounds of revisions.",
-      "Design consultants also have a chance to change. They can expand into gathering business data and analysing the market, to offer solutions the developer had not thought of."
-     ]
-    }
-   ],
-   "closing": "If the move from hand drawing to computer drafting was a turning point, AI is probably a much larger one. It is changing not only how people in the profession think, but also how clients make decisions. Personally, I welcome this change. But I also think the next few years will not be easy for many people, as careers, incomes and the division of labour all have to find their place again."
-  },
   "vi": {
    "kicker": "Tiểu luận",
    "title": "Dự đoán của tôi về ngành kiến trúc Việt Nam trong kỷ nguyên AI",
@@ -734,10 +656,8 @@ var ARTICLES = [
  }
 ];
 
-var W = { lang: 'en', open: null, spy: null };
-try { W.lang = localStorage.getItem('w-lang') || ((navigator.language || '').slice(0,2) === 'vi' ? 'vi' : 'en'); } catch (e) {}
+var W = { lang: 'vi', open: null, spy: null };
 var WT = {
-  en: { all: 'All writing', read: 'Read the essay', min: 'min read', inThis: 'In this essay', sources: 'Sources', by: 'Lead Architect · Design Manager', locale: 'en' },
   vi: { all: 'Tất cả bài viết', read: 'Đọc bài', min: 'phút đọc', inThis: 'Trong bài', sources: 'Nguồn tham khảo', by: 'Kiến trúc sư chủ trì · Quản lý thiết kế', locale: 'vi' }
 };
 function wEl(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -763,10 +683,10 @@ function renderIndex() {
   root.innerHTML = '';
   var wrap = wEl('div', 'writing-container r-fade');
   var head = wEl('div', 'w-head');
-  var h = wEl('h2'); h.innerHTML = 'Essays <em>&amp;</em> notes';
-  head.append(h, wEl('p', null, 'Thoughts on architecture, design management and AI, written from practice in Vietnam. Each essay is available in English and Vietnamese.'));
+  var h = wEl('h2'); h.innerHTML = 'Bài <em>viết</em>';
+  head.append(h, wEl('p', null, 'Ghi chép về kiến trúc, quản lý thiết kế và AI, từ thực tế làm nghề ở Việt Nam.'));
   wrap.appendChild(head);
-  if (!ARTICLES.length) { wrap.appendChild(wEl('div', 'loading-msg', 'New writing coming soon.')); root.appendChild(wrap); return; }
+  if (!ARTICLES.length) { wrap.appendChild(wEl('div', 'loading-msg', 'Bài viết mới sẽ sớm có.')); root.appendChild(wrap); return; }
   var list = wEl('ul', 'w-list');
   ARTICLES.forEach(function(a, i) {
     var v = a[W.lang], li = wEl('li');
@@ -774,7 +694,6 @@ function renderIndex() {
     card.onclick = function(e){ e.preventDefault(); openArticle(a.slug); };
     var mid = wEl('div');
     var meta = wMeta('w-meta', [v.kicker, wDate(a, W.lang), wMinutes(v, W.lang) + ' ' + WT[W.lang].min]);
-    var langs = wEl('div', 'w-langs'); langs.append(wEl('em', null, 'EN'), wEl('em', null, 'VI')); meta.appendChild(langs);
     var t = wEl('h3', 'w-title'); t.appendChild(wEl('span', null, v.title));
     var go = wEl('div', 'w-read', WT[W.lang].read + ' '); go.appendChild(wEl('i'));
     mid.append(meta, t, wEl('p', 'w-dek', v.dek), go);
@@ -799,13 +718,7 @@ function openArticle(slug, noScroll) {
   var bar = wEl('div', 'r-bar');
   var back = wEl('button', 'r-back'); back.append(wEl('i'), document.createTextNode(L.all));
   back.onclick = function(){ history.replaceState(null, '', '#writing'); renderIndex(); window.scrollTo({ top: 0 }); };
-  var sw = wEl('div', 'r-lang');
-  ['en','vi'].forEach(function(l){
-    var b = wEl('button', l === W.lang ? 'on' : '', l.toUpperCase());
-    b.onclick = function(){ if (W.lang === l) return; W.lang = l; try { localStorage.setItem('w-lang', l); } catch (e) {} var y = scrollY; openArticle(slug, true); window.scrollTo({ top: y }); };
-    sw.appendChild(b);
-  });
-  bar.append(back, sw);
+  bar.append(back);
 
   var hero = wEl('header', 'r-hero');
   var by = wEl('div', 'r-by'); by.append(wEl('i'), wEl('strong', null, 'Lê Khoa'), document.createTextNode(L.by));
