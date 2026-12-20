@@ -148,12 +148,12 @@
   .w-head h2 em { font-style: italic; color: var(--gold); }
   .w-head p { font-family: var(--ui-vn); font-size: 0.92rem; color: var(--muted); line-height: 1.7; max-width: 380px; justify-self: end; }
   .w-list { list-style: none; }
-  .w-card { display: grid; grid-template-columns: 120px minmax(0,1fr) 220px; gap: 40px; padding: 48px 0; border-bottom: 1px solid rgba(184,147,90,0.15); cursor: pointer; text-decoration: none; color: inherit; position: relative; }
+  .w-card { display: grid; grid-template-columns: minmax(0,1fr) 220px; gap: 40px; padding: 48px 0; border-bottom: 1px solid rgba(184,147,90,0.15); cursor: pointer; text-decoration: none; color: inherit; position: relative; }
   .w-num { font-family: var(--font-display); font-size: 4.2rem; font-weight: 300; line-height: .9; color: transparent; -webkit-text-stroke: 1px rgba(184,147,90,0.7); transition: color .4s; }
   .w-card:hover .w-num { color: rgba(184,147,90,0.18); }
   .w-meta { font-family: var(--ui-vn); font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; display: flex; gap: 14px; flex-wrap: wrap; }
   .w-meta span + span::before { content: '·'; margin-right: 14px; color: var(--muted); }
-  .w-title { font-family: var(--font-display); font-size: clamp(1.7rem,3.4vw,2.7rem); font-weight: 400; line-height: 1.12; color: var(--ink); margin-bottom: 16px; }
+  .w-title { font-family: var(--font-display); font-size: clamp(1.3rem,2.3vw,1.8rem); font-weight: 400; line-height: 1.12; color: var(--ink); margin-bottom: 16px; }
   .w-title span { background: linear-gradient(var(--gold),var(--gold)) 0 100%/0 1px no-repeat; transition: background-size .5s cubic-bezier(.2,.7,.2,1); }
   .w-card:hover .w-title span { background-size: 100% 1px; }
   .w-dek { font-family: var(--serif-text); font-size: 1rem; font-weight: 300; color: var(--ink-soft); line-height: 1.7; max-width: 600px; }
@@ -223,7 +223,7 @@
   .r-fade { animation: fadeUp .45s ease both; }
 
   @media (max-width: 960px) {
-    .w-card { grid-template-columns: 80px minmax(0,1fr); gap: 28px; }
+    .w-card { grid-template-columns: minmax(0,1fr); gap: 28px; }
     .w-toc { display: none; }
     .w-num { font-size: 3rem; }
     .r-layout { grid-template-columns: minmax(0,1fr); gap: 0; max-width: 760px; }
@@ -1279,13 +1279,13 @@ function renderIndex() {
     var card = wEl('a', 'w-card'); card.href = '#writing/' + a.slug; card.lang = W.lang;
     card.onclick = function(e){ e.preventDefault(); openArticle(a.slug); };
     var mid = wEl('div');
-    var meta = wMeta('w-meta', [a.pinned ? 'Bài ghim' : null, v.kicker, wDate(a, W.lang), wMinutes(v, W.lang) + ' ' + WT[W.lang].min]);
+    var meta = wMeta('w-meta', [v.kicker, wDate(a, W.lang), wMinutes(v, W.lang) + ' ' + WT[W.lang].min]);
     var t = wEl('h3', 'w-title'); t.appendChild(wEl('span', null, v.title));
     var go = wEl('div', 'w-read', WT[W.lang].read + ' '); go.appendChild(wEl('i'));
     mid.append(meta, t); if (v.dek) mid.appendChild(wEl('p', 'w-dek', v.dek)); mid.appendChild(go);
     var toc = wEl('ol', 'w-toc');
     v.sections.forEach(function(s, j){ if (!s.h) return; var it = wEl('li'); it.append(wEl('b', null, wPad(j+1)), wEl('span', null, s.h)); toc.appendChild(it); });
-    card.append(wEl('div', 'w-num', wPad(ARTICLES.length - i)), mid); if (toc.children.length) card.appendChild(toc);
+    card.append(mid); if (toc.children.length) card.appendChild(toc);
     li.appendChild(card); list.appendChild(li);
   });
   wrap.appendChild(list);
