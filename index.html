@@ -1296,7 +1296,7 @@ function renderIndex() {
   var wrap = wEl('div', 'writing-container r-fade');
   var head = wEl('div', 'w-head');
   var h = wEl('h2'); h.innerHTML = 'Bài <em>viết</em>';
-  head.append(h, wEl('p', null, 'Ghi chép về kiến trúc, quản lý thiết kế và AI, từ thực tế làm nghề ở Việt Nam.'));
+  head.append(h);
   wrap.appendChild(head);
   if (!ARTICLES.length) { wrap.appendChild(wEl('div', 'loading-msg', 'Bài viết mới sẽ sớm có.')); root.appendChild(wrap); return; }
   var list = wEl('ul', 'w-list');
