@@ -241,6 +241,62 @@
     .r-stat { grid-template-columns: 1fr; gap: 10px; }
     .r-foot { padding: 16px 20px 72px; }
   }
+
+  /* Via he widget + rich blocks */
+  .r-html h4 { font-family: var(--ui-vn); font-size: 1.15rem; font-weight: 500; color: var(--ink); margin: 2.4em 0 .8em; letter-spacing: -0.01em; }
+  .r-html h4:first-child { margin-top: 1.6em; }
+  .r-html ul { margin: 0 0 1.35em; padding-left: 1.2em; }
+  .r-html li { margin: .3em 0; }
+  .r-html li::marker { color: var(--gold); }
+  .r-html b { color: var(--ink); font-weight: 500; }
+  .vh-figs { display: flex; flex-wrap: wrap; gap: 12px; margin: 1.6em 0 2em; }
+  .vh-figs img { width: calc((100% - 24px) / 3); aspect-ratio: 1; height: auto; object-fit: cover; background: #000; border-radius: 3px; position: relative; z-index: 1; transform-origin: center; transition: transform .35s ease, box-shadow .35s; cursor: zoom-in; }
+  .vh-figs img:first-child { transform-origin: left center; }
+  .vh-figs img:nth-of-type(3) { transform-origin: right center; }
+  .vh-figs img:hover { object-fit: contain; transform: scale(1.9); z-index: 5; box-shadow: 0 10px 40px rgba(0,0,0,.8); }
+  .vh-figs figcaption { flex-basis: 100%; font-family: var(--ui-vn); font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
+  #vh-lb { border: 0; padding: 0; background: transparent; max-width: 94vw; margin: auto; }
+  #vh-lb::backdrop { background: rgba(0,0,0,.88); }
+  #vh-lb img { max-width: 94vw; max-height: 90vh; display: block; }
+  .vh-tw { overflow-x: auto; margin: 1.6em 0 2em; }
+  .vh-table { width: 100%; border-collapse: collapse; font-family: var(--ui-vn); font-size: 0.86rem; line-height: 1.55; min-width: 520px; }
+  .vh-table th { text-align: left; font-weight: 400; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); padding: 0 14px 12px 0; border-bottom: 1px solid rgba(184,147,90,0.35); vertical-align: bottom; }
+  .vh-table td { padding: 12px 14px 12px 0; border-bottom: 1px solid rgba(184,147,90,0.15); vertical-align: top; color: var(--ink-soft); }
+  .vh-table td:first-child { color: var(--ink); width: 22%; }
+  .vh-ex { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; align-items: stretch; margin: 2em 0 1em; }
+  .vh-lst { position: relative; display: flex; flex-direction: column; gap: 8px; }
+  .vh-it { padding: 14px 16px; border: 1px solid rgba(184,147,90,0.15); border-radius: 2px; transition: border-color .3s, background .3s, opacity .3s; opacity: .5; outline: none; }
+  .vh-it.on { border-color: var(--gold); background: rgba(184,147,90,0.06); opacity: 1; }
+  .vh-it:focus-visible { outline: 1px solid var(--gold); }
+  .vh-tag { display: block; font-family: var(--ui-vn); font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .vh-ct { display: block; font-family: var(--ui-vn); font-size: 1rem; font-weight: 500; color: var(--ink); margin: 4px 0 6px; }
+  .vh-it.on .vh-ct { color: var(--gold); }
+  .vh-cb { margin: 0 !important; font-size: 0.86rem; line-height: 1.65; color: var(--ink-soft); }
+  .vh-pn { background: #000; position: relative; overflow: hidden; border-radius: 2px; }
+  .vh-dg { display: block; width: 100%; height: 100%; position: absolute; inset: 0; }
+  .vh-dg .b { fill: none; stroke: #57534a; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .vh-dg .bd { stroke-dasharray: 6 6; }
+  .vh-dg .w { fill: none; stroke: #fff; stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+  .vh-dg .lb2 { fill: #8a857a; font-size: 8.5px; font-family: 'Be Vietnam Pro', sans-serif; }
+  .vh-dg .num { fill: #d4b07a; font-size: 11px; font-family: 'Be Vietnam Pro', sans-serif; }
+  .vh-dg .zone { fill: #b8935a; opacity: .18; stroke: none; }
+  .vh-dg .p { fill: #fff; }
+  .vh-dg .hl { opacity: 0; transition: opacity .5s; }
+  .vh-dg[data-on=s1] .hl.s1, .vh-dg[data-on=s2] .hl.s2, .vh-dg[data-on=s3] .hl.s3, .vh-dg[data-on=s4] .hl.s4, .vh-dg[data-on=s5] .hl.s5, .vh-dg[data-on=s6] .hl.s6, .vh-dg[data-on=s7] .hl.s7 { opacity: 1; }
+  .vh-dg .mv2 { offset-rotate: 0deg; animation: vhmv var(--d,8s) linear infinite; }
+  .vh-dg .st2 { offset-rotate: 0deg; animation: vhst var(--d,7s) linear infinite; }
+  @keyframes vhmv { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  @keyframes vhst { 0% { offset-distance: 0%; opacity: 0; } 6% { opacity: 1; } 55% { offset-distance: 100%; } 90% { offset-distance: 100%; opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+  .vh-dg .rn { animation: vhrn .8s linear infinite; }
+  @keyframes vhrn { from { transform: translateY(0); } to { transform: translateY(var(--len)); } }
+  .vh-dg .gl { fill: #fff; animation: vhgl 3s ease-in-out infinite; opacity: .06; }
+  @keyframes vhgl { 0%,100% { opacity: .03; } 50% { opacity: .16; } }
+  .vh-dg .up { fill: #b8935a; animation: vhup 4.2s ease-in-out infinite; opacity: 0; }
+  @keyframes vhup { 0%,100% { opacity: 0; } 30%,60% { opacity: .22; } }
+  .vh-dg .bb { animation: vhbb 2.4s ease-in-out infinite alternate; }
+  @keyframes vhbb { to { transform: translate(2px,-3px); } }
+  @media (max-width: 640px) { .vh-ex { gap: 10px; } .vh-it { padding: 11px 12px; } .vh-ct { font-size: 0.92rem; } .vh-cb { font-size: 0.8rem; } .vh-figs img { width: calc((100% - 12px) / 2); } .vh-figs img:hover { transform: none; object-fit: cover; } }
+  @media (prefers-reduced-motion: reduce) { .vh-dg * { animation: none !important; } }
   .loading-msg { text-align: center; padding: 60px 0; color: var(--muted); font-size: 0.85rem; letter-spacing: 0.1em; }
 
   footer { padding: 32px 40px; border-top: 1px solid rgba(184,147,90,0.15);
@@ -571,6 +627,147 @@ async function loadGithubFolder(folder, slideshowId) {
 // Each article: { slug, date, sources:[{title,url}], vi:{kicker,title,dek,sections:[{h,blocks:[...]}],closing} }
 // A block is a paragraph string, {stat,label,src} or {quote}.
 var ARTICLES = [
+ {
+  "slug": "via-he-nuoi-song-khu-do-thi",
+  "date": "2026-12-20",
+  "pinned": true,
+  "sources": [
+   {
+    "title": "VnExpress. Cho thuê vỉa hè (số liệu Tổng cục Thống kê, 2017)",
+    "url": "https://vnexpress.net/cho-thue-via-he-4572932.html"
+   },
+   {
+    "title": "Báo Tiền Phong số 135 (2026). Văn hóa vỉa hè tạo ra sức hút du lịch",
+    "url": "https://tienphong.vn/epaper/2026/TP-135/4/"
+   },
+   {
+    "title": "Annette M. Kim (2015). Sidewalk City: Remapping Public Space in Ho Chi Minh City. University of Chicago Press"
+   },
+   {
+    "title": "Karssenberg, Laven và cộng sự (2012, 2016). The City at Eye Level. STIPO",
+    "url": "https://thecityateyelevel.com/stories/the-city-at-eye-level/"
+   },
+   {
+    "title": "Jan Gehl (2010). Cities for People. Island Press"
+   },
+   {
+    "title": "William H. Whyte (1980). The Social Life of Small Urban Spaces"
+   },
+   {
+    "title": "Jane Jacobs (1961). The Death and Life of Great American Cities"
+   },
+   {
+    "title": "Kevin Lynch (1960). The Image of the City. MIT Press"
+   },
+   {
+    "title": "NYC DOT (2010). Green Light for Midtown Evaluation Report",
+    "url": "https://www.nyc.gov/html/dot/downloads/pdf/broadway_report_final2010_web.pdf"
+   },
+   {
+    "title": "Chalfin, Hansen, Lerner & Parker (2019). Reducing Crime Through Environmental Design: Evidence from a Randomized Experiment of Street Lighting in New York City. NBER",
+    "url": "https://www.nber.org/papers/w25798"
+   },
+   {
+    "title": "Transport for London (2018). Getting more people walking and cycling could help save our high streets",
+    "url": "https://tfl.gov.uk/info-for/media/press-releases/2018/november/getting-more-people-walking-and-cycling-could-help-save-our-high-streets"
+   }
+  ],
+  "vi": {
+   "kicker": "Tiểu luận",
+   "title": "Vỉa hè nuôi sống khu đô thị",
+   "dek": "Văn hóa vỉa hè cần gì, và chuyện chung cư FPT ở Đà Nẵng.",
+   "sections": [
+    {
+     "h": "Văn hóa vỉa hè là gì, và chung cư có cần nó không",
+     "blocks": [
+      "Buổi tối ở Đà Nẵng, ít ai chịu ngồi trong nhà. Người ta kéo ghế ra hiên, ra vỉa hè, kêu ly cà phê, ngó con nít chạy giỡn, chào hàng xóm đi ngang. Cái đời sống đó chỉ cần một chỗ nhỏ xíu: vài mét đất giữa cửa nhà với mép đường. Vậy mà ở nhiều khu đô thị mới, vài mét đất đó lại ít ai để tâm nhất, nên mới có mấy dãy shophouse làm đúng hết quy chuẩn mà vẫn vắng hoe.",
+      "Văn hóa vỉa hè là nguyên cái đời sống diễn ra trên khoảng đất giữa cửa nhà với lòng đường: tô hủ tiếu buổi sáng, ly cà phê cóc, ly trà đá đầu hẻm, gánh hàng rong, mấy ông già ngồi đánh cờ, tụi nhỏ chạy chơi trước cửa, hàng xóm đứng lại hỏi thăm nhau. Với người Việt, nó không phải một hoạt động riêng lẻ mà ăn vô từng nếp sống: ăn, làm, nghỉ, gặp gỡ, cái gì cũng tràn ra trước cửa. Khí hậu cũng góp phần: ban ngày nhà hầm, tối ra trước cửa hóng gió là chuyện tự nhiên. Annette Kim (Đại học Nam California), sau 15 năm nghiên cứu vỉa hè TP.HCM, đề nghị coi nó là một không gian công cộng đa dụng, chứ không phải chỗ lộn xộn cần dẹp.",
+      "Văn hóa vỉa hè cũng đâu chỉ là chuyện văn hóa. Năm 2017, Tổng cục Thống kê tính ra hoạt động kinh doanh của các hộ cá thể trên vỉa hè chiếm khoảng 11–13% GDP. Nó còn là thứ kéo khách du lịch: Reuters xếp văn hóa đường phố đứng đầu trong bốn yếu tố hấp dẫn nhất của du lịch Việt Nam. Cả một khúc kinh tế, cả một thương hiệu du lịch, mọc lên từ vài mét đất trước các khu phố.",
+      {
+       "stat": "11–13%",
+       "label": "GDP đến từ hoạt động kinh doanh của các hộ cá thể trên vỉa hè",
+       "src": "Tổng cục Thống kê, 2017"
+      },
+      "Lên chung cư, người ta đâu có bỏ nếp sống đó. Căn hộ cao tầng chỉ cắt người ở khỏi mặt đất: hết hiên, hết cánh cửa mở ra phố. Nhu cầu ra ngồi trước nhà thì vẫn còn nguyên, chỉ là hết chỗ. Khối đế chung cư là chỗ duy nhất trả lại được cái chỗ đó. Khối đế mà không làm được, cư dân sẽ tự đi kiếm chỗ khác, và tiện ích lẫn giá trị đi theo họ luôn.",
+      {
+       "quote": "Có một phép thử đơn giản cho thiết kế khối đế: cư dân trong tòa nhà và quanh đó có muốn đi hết một vòng để kiếm tiện ích, dịch vụ và giải trí hay không."
+      }
+     ]
+    },
+    {
+     "h": "Những điều kiện để văn hóa vỉa hè phát triển",
+     "blocks": [
+      "Nhóm nghiên cứu The City at Eye Level (Hà Lan) có một nhận xét đáng nhớ: tầng trệt chỉ chiếm chừng 10% tòa nhà, mà quyết định tới 90% phần tòa nhà đó đóng góp cho trải nghiệm của người đi đường. Gom từ các nghiên cứu đô thị và mấy chỗ đã làm tốt trên thế giới, có năm điều kiện, thêm một nguyên tắc về nhịp. Ba điều kiện đầu thuộc về thiết kế, hai cái sau thuộc về vận hành.",
+      {
+       "widget": "viahe",
+       "items": [
+        {
+         "tag": "Thiết kế",
+         "h": "1. Có chỗ để dừng",
+         "b": "Jan Gehl gọi khoảng giữa nhà với phố là “cạnh mềm”: hiên, thềm, sân trước, phải liền nhau và đi xuyên qua được. Trước mặt tiền chủ động, người ta dừng chân nhiều gấp 7 lần mặt tiền thụ động. William H. Whyte nói gọn hơn: chỗ nào có chỗ ngồi thì người ta ngồi. Chỗ dừng là chỗ tới là ngồi được liền, không phiền ai: ghế của cửa hàng, hoặc ghế do bên vận hành đặt. Sát cửa hàng cần một khoảng linh hoạt 1,6–2 m, ngoài đó là lối đi bộ tối thiểu 1,4 m."
+        },
+        {
+         "tag": "Thiết kế",
+         "h": "2. Che được nắng mưa và nhân họa từ trên cao",
+         "b": "Ở xứ nóng, khoảng đệm không mái chỉ xài được vài tiếng mỗi ngày. Singapore bắt shophouse chừa hiên có mái chạy suốt dọc phố từ năm 1822 (five-foot way), Đài Loan đưa hành lang có mái vô quy chuẩn từ năm 1900. Dưới cả chục tầng căn hộ, mái che còn đỡ đồ rớt từ trên cao, cố ý hay vô ý."
+        },
+        {
+         "tag": "Thiết kế",
+         "h": "3. Tách khỏi xe",
+         "b": "Không ai thả con chạy chơi hay kê ghế ở chỗ xe chạy ngang được, dù mỗi giờ chỉ một chiếc. Đường nội bộ phải buộc xe giảm tốc liên tục. Khi New York biến Times Square thành quảng trường đi bộ năm 2009, số người đi bộ bị thương giảm 35%."
+        },
+        {
+         "tag": "Vận hành",
+         "h": "4. Đủ sáng và có người nhìn",
+         "b": "Jane Jacobs gọi đó là “con mắt trên đường phố”: người có mặt và ngó ra phố. Ban đêm thì cần đèn. Một thử nghiệm ở New York năm 2016 gắn thêm đèn cho các khu nhà ở xã hội, và tội phạm nghiêm trọng ngoài trời ban đêm giảm ít nhất 36%. Phố sáng thì người ta tới thấy thoải mái, sạch sẽ, an toàn."
+        },
+        {
+         "tag": "Vận hành",
+         "h": "5. Được phép dùng",
+         "b": "Khoảng đệm không cho bày bàn ghế, bảng hiệu thì chỉ là cái sân trưng bày. Melbourne cho quán bày bàn ra phố từ năm 1993: 11 năm sau, số quán tăng từ 95 lên 356. Đi ngang là bước vô thế giới của từng cửa hàng, giống dạo phố cổ ngày lễ tết. The City at Eye Level khuyên chia nhiều căn nhỏ, rộng 4–10 m, tầng trệt cao trên 4 m."
+        },
+        {
+         "tag": "Nguyên tắc",
+         "h": "Một vòng đi dạo cần có nhịp",
+         "b": "Dãy shophouse đều tăm tắp đi cũng chán. Cứ một đoạn, khoảng đệm lại thụt sâu vô, đủ cho 2–4 shophouse cùng tràn bàn ghế ra. Đó là chỗ văn hóa vỉa hè đậm đặc nhất, chỗ người ta hẹn nhau và ngồi lâu. (Kevin Lynch gọi chỗ như vậy là “nút”.)"
+        },
+        {
+         "tag": "Kết quả",
+         "h": "Văn hóa vỉa hè đáng tiền",
+         "b": "Transport for London (2018) đo các con phố được cải tạo vỉa hè và chỗ ngồi: người dừng lại tăng 216%, mặt bằng trống giảm 17%, giá thuê bán lẻ tăng 7,5%. Khoảng đệm trước nhà là hạ tầng kinh tế, không phải đồ trang trí."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Áp dụng vào trường hợp chung cư FPT",
+     "blocks": [
+      "FPT City có mấy thứ nhiều khu đô thị khác không có: quy hoạch bài bản, công viên rộng, gần biển, gần sông Cổ Cò. Khách cũng có sẵn: riêng hai tòa FPT Plaza 1 và 2 đã gần 1.300 căn hộ, chưa tính mấy tòa mới. Tôi ở FPT Plaza 2 được hai năm và có kinh doanh shophouse ở đây. Đem so với các điều kiện ở Phần 2, khối đế mấy chung cư này đang hụt cả thiết kế lẫn vận hành.",
+      {
+       "html": "<h4>3.1. Thiết kế: chưa có chỗ để dừng</h4>\n<p><b>FPT Plaza 2</b> hụt cả ba điều kiện thiết kế. Bước ra khỏi cửa hàng là đụng thảm cỏ chiếm 2/3 mặt tiền, không băng qua được, không đặt được bàn ghế hay bảng hiệu. Ngoài thảm cỏ là khoảng đệm hơn 1 m, rồi tới đường cứu hỏa có xe chạy, mũi tên chỉ hướng xe sơn sát cửa hàng. Mặt đứng thì phẳng lì, không có mái che, đúng kiểu mấy tòa văn phòng hay xài để người lạ tự hiểu đây không phải chỗ ghé vô, thôi quay đi.</p>\n<figure class=\"vh-figs\"><img src=\"writing/via-he-fpt/01.jpg\" alt=\"\" loading=\"lazy\"><img src=\"writing/via-he-fpt/02.jpg\" alt=\"\" loading=\"lazy\"><figcaption>Hình 1–2. FPT Plaza 2: thảm cỏ chắn mặt tiền, lối đi bộ là đường cứu hỏa.</figcaption></figure>\n<p><b>FPT Plaza 3</b> khá hơn một chút: có mái che. Mà hiên hẹp, chỉ đủ một người đi, quán ăn không được bày bàn ra, hiên lại không liền mạch. Trời mưa thì không ai đi hết một vòng ba chung cư mà khỏi ướt. Phép thử ở Phần 1 rớt ngay chỗ này.</p>\n<figure class=\"vh-figs\"><img src=\"writing/via-he-fpt/03.jpg\" alt=\"\" loading=\"lazy\"><img src=\"writing/via-he-fpt/04.jpg\" alt=\"\" loading=\"lazy\"><figcaption>Hình 3–4. FPT Plaza 3: hiên đủ cho một người đi, không đủ cho một cái bàn.</figcaption></figure>"
+      },
+      {
+       "html": "<h4>3.2. Vận hành: chọn tối ưu mét vuông</h4>\n<p>Thiết kế mới là một nửa. Nửa còn lại là khối đế được vận hành theo kiểu nào. Có hai kiểu, kiểu nào cũng có cái lý của nó.</p>\n<div class=\"vh-tw\"><table class=\"vh-table\">\n<tr><th></th><th>Kiểu A: tối ưu diện tích cho thuê</th><th>Kiểu B: gây dựng văn hóa vỉa hè</th></tr>\n<tr><td>Mục tiêu</td><td>Cho thuê được nhiều mét vuông nhất</td><td>Có nhiều người dừng lại nhất</td></tr>\n<tr><td>Khách thuê phù hợp</td><td>Văn phòng, minimart, dịch vụ cần mặt bằng lớn</td><td>Quán ăn, cà phê, cửa hàng nhỏ, dịch vụ hằng ngày</td></tr>\n<tr><td>Khoảng trước cửa</td><td>Để trống, đồng bộ</td><td>Cho bày bàn ghế, bảng hiệu trong giới hạn</td></tr>\n<tr><td>Giờ hoạt động</td><td>Chủ yếu giờ hành chính</td><td>Kéo dài tới tối</td></tr>\n<tr><td>Buổi tối</td><td>Ít đèn, ít người</td><td>Sáng đèn nhờ chính mấy hàng quán</td></tr>\n<tr><td>Điểm mạnh</td><td>Dễ quản lý, nhìn gọn gàng, tiền thuê ổn định</td><td>Kéo cư dân xuống phố, tăng sức hút cho cả tòa nhà</td></tr>\n<tr><td>Điểm yếu</td><td>Xài công viên làm chỗ giải quyết nhu cầu tụ tập, thay vì gây dựng văn hóa vỉa hè ở từng chung cư</td><td>Phải có quy định về tiếng ồn, vệ sinh, giới hạn bày biện</td></tr>\n</table></div>\n<p>Khối đế các chung cư FPT đang vận hành theo kiểu A, và thiết kế ở mục 3.1 khớp với lựa chọn đó: mặt tiền không có chỗ dừng thì hợp với văn phòng hơn là quán xá. Nhu cầu tụ tập bị dồn qua công viên trung tâm. FPT vẫn hay tổ chức lễ hội ở đó, nhưng mấy hoạt động này mang tính thời điểm, chưa biến chỗ này thành một khu có văn hóa vỉa hè ngày nào cũng có.</p>"
+      },
+      {
+       "html": "<h4>3.3. Văn hóa vỉa hè qua bên kia đường</h4>\n<p>Người ta không bỏ văn hóa vỉa hè, họ chỉ đi qua chỗ nào cho nó sống. Mấy quán đối diện chung cư làm kiểu B: mái bạt, dù, cây xanh, đèn lồng, bàn ghế bày ra tới sân, và tỷ lệ lấp đầy cao hơn hẳn. Giá trị vậy là không mất, nó vẫn nằm trong FPT City. Chỉ là nó không còn thuộc về khối đế chung cư nữa.</p>\n<figure class=\"vh-figs\"><img src=\"writing/via-he-fpt/05.jpg\" alt=\"\" loading=\"lazy\"><img src=\"writing/via-he-fpt/06.jpg\" alt=\"\" loading=\"lazy\"><img src=\"writing/via-he-fpt/07.jpg\" alt=\"\" loading=\"lazy\"><figcaption>Hình 5–7. Mấy quán đối diện chung cư, chỗ văn hóa vỉa hè tự mọc lên.</figcaption></figure>"
+      },
+      {
+       "html": "<h4>3.4. Bên vận hành muốn đổi, thiết kế chưa cho</h4>\n<p>Hồi giữa năm 2025, lúc tôi thuê một căn shophouse ở đây, công ty quản lý cho thuê ở Hà Nội nói họ không muốn nhận khách làm văn phòng nữa, chỉ nhận dịch vụ hằng ngày với ăn uống, vì mấy dịch vụ đó mới nâng được tiện ích cho chung cư. Tức là bên vận hành đã muốn chuyển qua kiểu B. Có điều diện tích cho thuê thì lớn mà người thuê vẫn ít, vì mặt tiền không cho văn hóa vỉa hè điều kiện để sống. Muốn đổi cách vận hành thì phải sửa từ thiết kế.</p>"
+      },
+      {
+       "html": "<h4>3.5. Người khác đã sửa ra sao</h4>\n<p>Hồi tôi làm ở Novaland, đường cứu hỏa trong các dự án cũng không khác FPT bao nhiêu, mà cách xử lý thì khác hẳn:</p>\n<ul><li>Lối đi dạo rộng hơn, chạy liền mạch.</li><li>Nhiều chỗ mở rộng để văn hóa vỉa hè có đất sống.</li><li>Đặt nhiều ghế công cộng.</li><li>Cho đặt quảng cáo, bảng hiệu, miễn không chiếm hết lối đi chung.</li><li>Nâng cao độ đường cứu hỏa bên trong so với đường bên ngoài. Bậc cấp tạo rào cản tâm lý: xe ít vô, có vô thì chạy chậm, khoảng đệm trước cửa hàng nhờ vậy an toàn hơn.</li></ul>\n<figure class=\"vh-figs\"><img src=\"writing/via-he-fpt/08.jpg\" alt=\"\" loading=\"lazy\"><img src=\"writing/via-he-fpt/09.jpg\" alt=\"\" loading=\"lazy\"><figcaption>Hình 8–9. Sun Avenue, TP.HCM: vỉa hè rộng, liền mạch, quán bày bàn ra khoảng đệm; lối vô là bậc cấp dẫn lên mặt sân nâng cao. Ảnh: Nguyen Neo / Google Maps, 11/2023; Google Street View, 5/2024.</figcaption></figure>\n<p>Cách làm này cũng thấy ở mấy chung cư Phú Mỹ Hưng với Vinhomes.</p>"
+      },
+      {
+       "html": "<h4>3.6. Với mấy tòa đang xây</h4>\n<p>FPT City vẫn còn tòa đang xây. Tòa xong rồi thì sửa khoảng đệm là cải tạo, tốn kém. Tòa chưa xong thì các điều kiện ở Phần 2 chỉ là vài nét trên mặt bằng: nâng cao độ đường cứu hỏa, hiên che liền mạch nối các tòa với nhau, sân trước lát đá cho bày bàn, và vài khoảng sân rộng làm điểm nhấn trên vòng đi dạo.</p>"
+      }
+     ]
+    }
+   ],
+   "closing": "Sớm muộn gì các chủ đầu tư cũng sẽ nhận ra dồn nhu cầu tụ tập qua công viên là một lựa chọn sai. Công viên chỉ chứa được vài hoạt động điển hình cần khoảng rộng, như đi dạo, vui chơi. Còn mấy sinh hoạt thường ngày, chậm rãi của người dân, diễn ra ở dãy mặt tiền ngó ra công viên, mới là thứ đem lại lợi ích lớn, ở mọi thời điểm và bất chấp thời tiết. Mà mặt bằng khối đế đã lỡ chia cắt rồi, nên một đợt cải tạo nâng cấp lớn chắc khó mà tránh."
+  }
+ },
  {
   "slug": "con-nguoi-an-thit",
   "date": "2026-12-18",
@@ -1005,7 +1202,7 @@ function wPad(n) { return (n < 10 ? '0' : '') + n; }
 function wDate(a, lang) { var d = new Date(a.date + 'T00:00:00'); return isNaN(d) ? '' : d.toLocaleDateString(WT[lang].locale, { month: 'long', year: 'numeric' }); }
 function wMinutes(v, lang) {
   var txt = v.dek + ' ' + v.closing;
-  v.sections.forEach(function(s){ s.blocks.forEach(function(b){ if (typeof b === 'string') txt += ' ' + b; else if (b.lead) txt += ' ' + b.text; }); });
+  v.sections.forEach(function(s){ s.blocks.forEach(function(b){ if (typeof b === 'string') txt += ' ' + b; else if (b.lead) txt += ' ' + b.text; else if (b.html) txt += ' ' + b.html.replace(/<[^>]+>/g, ' '); else if (b.items) b.items.forEach(function(it){ txt += ' ' + it.h + ' ' + it.b; }); }); });
   return Math.max(1, Math.round(txt.split(/\s+/).length / (lang === 'vi' ? 300 : 230)));
 }
 function wMeta(cls, items) { var m = wEl('div', cls); items.forEach(function(t){ if (t) m.appendChild(wEl('span', null, t)); }); return m; }
@@ -1033,7 +1230,7 @@ function renderIndex() {
     var card = wEl('a', 'w-card'); card.href = '#writing/' + a.slug; card.lang = W.lang;
     card.onclick = function(e){ e.preventDefault(); openArticle(a.slug); };
     var mid = wEl('div');
-    var meta = wMeta('w-meta', [v.kicker, wDate(a, W.lang), wMinutes(v, W.lang) + ' ' + WT[W.lang].min]);
+    var meta = wMeta('w-meta', [a.pinned ? 'Bài ghim' : null, v.kicker, wDate(a, W.lang), wMinutes(v, W.lang) + ' ' + WT[W.lang].min]);
     var t = wEl('h3', 'w-title'); t.appendChild(wEl('span', null, v.title));
     var go = wEl('div', 'w-read', WT[W.lang].read + ' '); go.appendChild(wEl('i'));
     mid.append(meta, t); if (v.dek) mid.appendChild(wEl('p', 'w-dek', v.dek)); mid.appendChild(go);
@@ -1077,6 +1274,8 @@ function openArticle(slug, noScroll) {
       else if (b.stat) { var st = wEl('figure', 'r-stat'), lb = wEl('figcaption', 'r-stat-l', b.label); lb.appendChild(wEl('small', null, b.src)); st.append(wEl('div', 'r-stat-v', b.stat), lb); sec.appendChild(st); }
       else if (b.quote) sec.appendChild(wEl('blockquote', 'r-quote', b.quote));
       else if (b.lead) { var lp = wEl('p', 'r-lead'); lp.append(wEl('strong', null, b.lead), document.createTextNode(' ' + b.text)); sec.appendChild(lp); }
+      else if (b.html) { var hd = wEl('div', 'r-html'); hd.innerHTML = b.html; sec.appendChild(hd); }
+      else if (b.widget === 'viahe') sec.appendChild(vhWidget(b.items));
     });
     body.appendChild(sec);
     if (!s.h) return;
@@ -1090,7 +1289,7 @@ function openArticle(slug, noScroll) {
   end.appendChild(orn); if (v.closing) end.appendChild(wEl('p', 'r-closing', v.closing)); end.appendChild(sign);
   if (a.sources && a.sources.length) {
     var src = wEl('div', 'r-src'), ol = wEl('ol'); src.appendChild(wEl('h4', null, L.sources));
-    a.sources.forEach(function(s){ var li = wEl('li'), x = wEl('a', null, s.title); x.href = s.url; x.target = '_blank'; x.rel = 'noopener'; li.appendChild(x); ol.appendChild(li); });
+    a.sources.forEach(function(s){ var li = wEl('li'); if (s.url) { var x = wEl('a', null, s.title); x.href = s.url; x.target = '_blank'; x.rel = 'noopener'; li.appendChild(x); } else li.appendChild(document.createTextNode(s.title)); ol.appendChild(li); });
     src.appendChild(ol); end.appendChild(src);
   }
   body.appendChild(end);
@@ -1099,8 +1298,92 @@ function openArticle(slug, noScroll) {
   var foot = wEl('div', 'r-foot'), back2 = back.cloneNode(true); back2.onclick = back.onclick; foot.appendChild(back2);
   art.append(bar, hero, lay, foot);
   root.appendChild(art);
+  art.querySelectorAll('.vh-figs img').forEach(function(im){ im.onclick = function(){ var d = document.getElementById('vh-lb'); if (!d) { d = wEl('dialog'); d.id = 'vh-lb'; d.appendChild(wEl('img')); d.onclick = function(){ d.close(); }; document.body.appendChild(d); } d.firstChild.src = im.src; d.showModal(); }; });
   if (!noScroll) window.scrollTo({ top: 0 });
   wStartSpy();
+}
+
+
+// ── Via he widget: 2/3 conditions + 1/3 tall plan diagram (scroll/hover activated) ──
+function vhWidget(items){
+ var ex = wEl('div','vh-ex'), lst = wEl('div','vh-lst'), pn = wEl('div','vh-pn');
+ items.forEach(function(it,i){ var d = wEl('div','vh-it' + (i ? '' : ' on')); d.dataset.s = 's' + (i+1); d.tabIndex = 0; d.append(wEl('span','vh-tag',it.tag), wEl('span','vh-ct',it.h), wEl('p','vh-cb',it.b)); lst.appendChild(d); });
+ var NS = 'http://www.w3.org/2000/svg', dg = document.createElementNS(NS,'svg'); dg.setAttribute('class','vh-dg'); dg.dataset.on = 's1'; dg.setAttribute('role','img'); dg.setAttribute('aria-label','Mặt bằng khối đế: shophouse, khoảng linh hoạt có mái che, lối đi bộ, đường nội bộ');
+ pn.appendChild(dg); ex.append(lst, pn);
+ var its = [].slice.call(lst.children), cur = 's1', hov = false;
+ function act(id){ cur = id; dg.dataset.on = id; its.forEach(function(i){ i.classList.toggle('on', i.dataset.s === id); }); }
+ function build(){
+ const pw=pn.clientWidth,ph=pn.clientHeight;if(!pw||!ph)return;
+ const H=Math.round(300*ph/pw);dg.setAttribute('viewBox','0 0 300 '+H);
+ const lh=lst.offsetHeight,bands=its.map(i=>[Math.max(132,i.offsetTop/lh*H),Math.min(H-12,(i.offsetTop+i.offsetHeight)/lh*H)]);
+ const F=170,N=115,D=207,S=233,T=120,HH=110,C=55,SC=HH*2/294;
+ let c6=(bands[5][0]+bands[5][1])/2;c6=Math.min(Math.max(c6,T+40+HH),H-15-HH);let notch=[];
+ for(let k=-12;k<=12;k++){const c=c6+k*520;if(c-HH>=T+40&&c+HH<=H-15)notch.push([c-HH,c+HH]);}
+ let fv=[[F,T]];notch.forEach(([a,b])=>fv.push([F,a],[N,a+C],[N,b-C],[F,b]));fv.push([F,H]);
+ const fx=y=>{for(let i=0;i<fv.length-1;i++){const[x1,y1]=fv[i],[x2,y2]=fv[i+1];if(y>=y1&&y<=y2)return y2==y1?x1:x1+(x2-x1)*(y-y1)/(y2-y1);}return F;};
+ const fpath='M'+fv.map(p=>p.join(' ')).join('L');
+ let segs=[],prev=T;notch.forEach(([a,b])=>{segs.push([prev,a]);prev=b});segs.push([prev,H]);
+ let div=[],tabs=[];
+ segs.forEach(([a,b])=>{const n=Math.max(1,Math.round((b-a)/160));for(let i=1;i<n;i++)div.push([a+i*(b-a)/n,F]);for(let y=a+34;y<b-28;y+=64)tabs.push([188,y,0]);});
+ notch.forEach(([a,b])=>{div.push([a+C,N],[b-C,N]);[[152,74],[187,91],[138,141],[140,207],[178,249]].forEach(([x,o])=>tabs.push([x,a+o*SC,1]));});
+ div.sort((p,q)=>p[0]-q[0]);
+ const flexP=fv.map(p=>p.join(',')).join(' ')+` ${D},${H} ${D},${T}`;
+ let o='<defs><pattern id="ht" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#fff" stroke-width="1" opacity=".35"/></pattern>';
+ bands.forEach((b,i)=>o+=`<clipPath id="cb${i}"><rect x="0" y="${b[0]}" width="300" height="${b[1]-b[0]}"/></clipPath>`);o+=`<clipPath id="cfull"><rect x="${D}" y="${T}" width="${300-D}" height="${H-T}"/></clipPath>`;o+='</defs>';
+ // base
+ o+='<g>';o+=`<path class="b" d="${fpath}"/>`;div.forEach(([y,x])=>o+=`<path class="b" d="M10 ${y}H${x}"/>`);
+ o+=`<path class="b bd" d="M${D} ${T}V${H}"/><path class="b" d="M${S} ${T}V${H}"/>`;
+ tabs.forEach(([x,y])=>o+=`<circle class="b" cx="${x}" cy="${y}" r="8"/>`);
+ const lt=(x,y,t)=>`<text class="lb2" x="${x}" y="${y}" text-anchor="end">${t}</text>`,ld=(x,y)=>`<path class="b" d="M${x} ${y}V${T-2}"/><circle cx="${x}" cy="${y}" r="1.6" fill="#8a857a"/>`;
+ o+=`<text class="lb2" x="12" y="112">shophouse</text>`+lt(296,18,'đường nội bộ: xe cơ giới,')+lt(296,30,'cần giảm tốc liên tục')+ld(266,38)+lt(256,58,'lối đi bộ ≥ 1,4 m')+ld(220,66)+lt(212,84,'khoảng linh hoạt 1,6–2 m,')+lt(212,96,'cần mái che')+ld(188,104);
+ o+='</g>';
+ const nb=t=>tabs.filter(p=>p[1]>t[0]+10&&p[1]<t[1]-10);
+ const crowd=(x,sp,gap,rev)=>{const L=H-T,d=L/sp,n=Math.max(1,Math.ceil(L/gap));let q='';for(let i=0;i<n;i++)q+=`<circle class="p mv2" r="4" style="--d:${d.toFixed(1)}s;animation-delay:${(-(i/n)*d-(x%7)).toFixed(2)}s;offset-path:path('M${x} ${rev?H:T}V${rev?T:H}')"/>`;return q;};
+ const sit=(arr,dur)=>arr.map((p,i)=>`<circle class="p st2" r="4" style="--d:${dur}s;animation-delay:${(-(i*1.7)%dur).toFixed(2)}s;offset-path:path('M220 ${Math.max(T,p[1]-110)}V${p[1]}H${p[0]+(p[0]<160?18:14)}')"/>`).join('');
+ const seat=arr=>arr.map(p=>`<circle class="p" cx="${p[0]-13}" cy="${p[1]+2}" r="4"/>`).join('');
+ const ev=tabs.filter((p,i)=>i%2==0),od=tabs.filter((p,i)=>i%2==1);
+ const walk=(x,a,b,d,dl,rev)=>`<circle class="p mv2" r="4" style="--d:${d}s;animation-delay:${dl}s;offset-path:path('M${x} ${rev?b:a}V${rev?a:b}')"/>`;
+ // s1
+ let g='<g class="hl s1">'+`<polygon class="zone" points="${flexP}"/>`;tabs.forEach(([x,y])=>g+=`<circle class="w" cx="${x}" cy="${y}" r="8"/>`);
+ g+=sit(ev,7)+seat(od)+crowd(220,28,240,0)+crowd(225,24,300,1);
+ o+=g+'</g>';
+ // s2
+ g='<g class="hl s2">'+`<polygon points="${flexP}" fill="url(#ht)"/><path class="w" d="${fpath}"/><path class="w" d="M${D} ${T}V${H}"/>`;
+ {g+=`<g clip-path="url(#cfull)">`;for(let x=212,i=0;x<298;x+=9,i++)for(let y=T-120;y<H;y+=120)g+=`<path class="w rn" d="M${x} ${y+((i*53)%120)}v9" style="--len:120px;animation-duration:.55s;animation-delay:${-((i*0.37+y*0.013)%0.55).toFixed(2)}s"/>`;g+='</g>';
+ g+=seat(ev);}
+ o+=g+'</g>';
+ // s3
+ g='<g class="hl s3">'+`<rect class="zone" x="${S}" y="${T}" width="${300-S}" height="${H-T}"/><path class="w" d="M${S} ${T}V${H}"/>`;
+ {const[a,b]=bands[2];g+=`<g style="offset-rotate:0deg;offset-path:path('M250 ${T-30}V${H+30}');animation:vhmv ${(H/45).toFixed(1)}s linear infinite;animation-delay:-${(H/45*0).toFixed(1)}s"><rect class="w" x="-10" y="-16" width="20" height="32" rx="5"/></g>`;g+=`<g style="offset-rotate:0deg;offset-path:path('M250 ${T-30}V${H+30}');animation:vhmv ${(H/45).toFixed(1)}s linear infinite;animation-delay:-${(H/45*0.5).toFixed(1)}s"><rect class="w" x="-10" y="-16" width="20" height="32" rx="5"/></g>`;g+=`<g style="offset-rotate:0deg;offset-path:path('M281 ${H+30}V${T-30}');animation:vhmv ${(H/45).toFixed(1)}s linear infinite;animation-delay:-${(H/45*0.2).toFixed(1)}s"><rect class="w" x="-10" y="-16" width="20" height="32" rx="5"/></g>`;g+=`<g style="offset-rotate:0deg;offset-path:path('M281 ${H+30}V${T-30}');animation:vhmv ${(H/45).toFixed(1)}s linear infinite;animation-delay:-${(H/45*0.7).toFixed(1)}s"><rect class="w" x="-10" y="-16" width="20" height="32" rx="5"/></g>`;g+=crowd(218,26,260,0)+crowd(224,22,320,1)+crowd(190,18,420,1);}
+ o+=g+'</g>';
+ // s4
+ g='<g class="hl s4">';let li=0;for(let y=T+50;y<H;y+=120,li++)g+=`<circle class="gl" cx="${D}" cy="${y}" r="24" style="animation-delay:${-(li*0.6)%3}s"/><circle class="p" cx="${D}" cy="${y}" r="2.6"/>`;
+ g+=crowd(218,26,240,0)+crowd(224,22,300,1)+seat(od);
+ o+=g+'</g>';
+ // s5
+ g='<g class="hl s5">';const bd=[T,...div.map(d=>d[0]),H];
+ for(let i=0;i<bd.length-1;i++){const u=bd[i],v=bd[i+1];let pts=`10,${u} ${fx(u)},${u} `+fv.filter(p=>p[1]>u&&p[1]<v).map(p=>p.join(',')).join(' ')+` ${fx(v)},${v} 10,${v}`;g+=`<polygon class="up" points="${pts}" style="animation-delay:${(i*0.7)%4.2}s"/>`;const m=(u+v)/2;g+=`<rect class="w" x="${fx(m)+3}" y="${m-9}" width="6" height="18"/>`;}
+ g+=`<path class="w" d="${fpath}"/>`;
+ {let pth=`M198 ${T}`;for(let y=T+30,k=0;y<H;y+=30,k++)pth+=`L${k%2?198:181} ${y}`;const d=(H-T)/16,n=Math.ceil((H-T)/320);for(let i=0;i<n;i++)g+=`<circle class="p mv2" r="4" style="--d:${d.toFixed(1)}s;animation-delay:${(-(i/n)*d).toFixed(2)}s;offset-path:path('${pth}')"/>`;g+=crowd(222,26,300,1);}
+ o+=g+'</g>';
+ // s6
+ g='<g class="hl s6">';notch.forEach(([a,b])=>{g+=`<polygon class="zone" points="${F},${a} ${N},${a+C} ${N},${b-C} ${F},${b} ${D},${b} ${D},${a}"/><path class="w" d="M${F} ${a}L${N} ${a+C}V${b-C}L${F} ${b}"/>`;});
+ tabs.filter(t=>t[2]).forEach(([x,y],i)=>{g+=`<circle class="w" cx="${x}" cy="${y}" r="8"/>`;[[-12,-4],[11,6]].forEach(([dx,dy],k)=>g+=`<circle class="p bb" cx="${x+dx}" cy="${y+dy}" r="3.6" style="animation-delay:${-(i*0.5+k*1.1)}s"/>`);});
+ o+=g+'</g>';
+ // s7
+ g='<g class="hl s7">'+`<path class="w" d="${fpath}"/><path class="w" d="M${D} ${T}V${H}"/><path class="w" d="M${S} ${T}V${H}"/>`;tabs.forEach(([x,y])=>g+=`<circle class="w" cx="${x}" cy="${y}" r="8"/>`);div.forEach(([y,x])=>g+=`<path class="w" d="M10 ${y}H${x}"/>`);
+ bd.slice(0,-1).map((u,i)=>[u,bd[i+1]]).filter(([u,v])=>v-u>70&&fx((u+v)/2)==F).filter((x,i)=>i%2==0).map(([u,v])=>(u+v)/2+2).forEach(y=>g+=`<text class="num" x="16" y="${y-18}">+216% người dừng lại</text><text class="num" x="16" y="${y}">−17% mặt bằng trống</text><text class="num" x="16" y="${y+18}">+7,5% giá thuê</text>`);
+ g+=crowd(214,30,200,0)+crowd(220,24,220,1)+crowd(226,20,260,0)+sit(ev,6)+seat(od);
+ o+=g+'</g>';
+ dg.innerHTML=o;dg.dataset.on=cur;
+}
+ its.forEach(function(i){ i.addEventListener('mouseenter',function(){ hov = true; act(i.dataset.s); }); i.addEventListener('focus',function(){ act(i.dataset.s); }); i.addEventListener('click',function(){ act(i.dataset.s); }); });
+ lst.addEventListener('mouseleave',function(){ hov = false; });
+ if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function(es){ if (hov) return; es.forEach(function(e){ if (e.isIntersecting) act(e.target.dataset.s); }); }, { rootMargin: '-45% 0px -50% 0px' }); its.forEach(function(i){ io.observe(i); }); }
+ var lastW = 0, lastH = 0, rt;
+ if ('ResizeObserver' in window) new ResizeObserver(function(){ if (pn.clientWidth === lastW && pn.clientHeight === lastH) return; lastW = pn.clientWidth; lastH = pn.clientHeight; clearTimeout(rt); rt = setTimeout(build, 120); }).observe(pn);
+ else setTimeout(build, 50);
+ return ex;
 }
 
 function wStopSpy() { if (W.spy) { W.spy.disconnect(); W.spy = null; } var p = document.getElementById('w-progress'); if (p) p.style.width = '0'; }
