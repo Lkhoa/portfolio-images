@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="writing/con-nguoi-an-thit/figs.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500;700&family=Be+Vietnam+Pro:wght@200;300;400;500&display=swap" rel="stylesheet">
@@ -301,6 +302,22 @@
   @keyframes vhbb { to { transform: translate(2px,-3px); } }
   @media (max-width: 640px) { .vh-ex { gap: 10px; } .vh-it { padding: 11px 12px; } .vh-ct { font-size: 0.92rem; } .vh-cb { font-size: 0.8rem; } .vh-figs img { width: calc((100% - 12px) / 2); } .vh-figs img:hover { transform: none; object-fit: cover; } }
   @media (prefers-reduced-motion: reduce) { .vh-dg * { animation: none !important; } }
+
+  /* Line figures (minimal) */
+  .mf { margin: 2.4em 0 2.6em; }
+  .mf-cap { display: grid; margin-bottom: 10px; font-family: var(--ui-vn); font-size: 0.92rem; line-height: 1.55; color: var(--ink); }
+  .mf-cap div { grid-area: 1 / 1; opacity: 0; }
+  .mf-cap span { display: block; }
+  .mf-sw { background: #000; border-top: 1px solid rgba(184,147,90,0.35); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .mf-sw svg { display: block; width: 100%; min-width: 560px; height: auto; font-family: 'Be Vietnam Pro', sans-serif; }
+  .mf-t { margin-top: 10px; font-family: var(--ui-vn); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .mf svg .s { fill: none; stroke: #fff; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+  .mf svg .d { stroke-dasharray: 4 4; } .mf svg .dim { stroke: #555; }
+  .mf svg .lb { fill: #9a9a9a; font-size: 11.5px; } .mf svg .w { fill: #fff; }
+  .mf svg .nm { fill: #fff; font-size: 12.5px; font-weight: 500; }
+  .mf svg .gd { fill: #d4b07a; font-size: 12px; } .mf svg .gdb { fill: #d4b07a; font-size: 15px; font-weight: 500; }
+  .mf svg .fillw { fill: #fff; } .mf svg .fillg { fill: #b8935a; } .mf svg .filld { fill: #fff; opacity: .18; }
+  @media (max-width: 640px) { .mf-cap { font-size: 0.85rem; } }
   .loading-msg { text-align: center; padding: 60px 0; color: var(--muted); font-size: 0.85rem; letter-spacing: 0.1em; }
 
   footer { padding: 32px 40px; border-top: 1px solid rgba(184,147,90,0.15);
@@ -880,8 +897,16 @@ var ARTICLES = [
        "src": "Beasley và cộng sự, PLOS ONE 2015"
       },
       "Khi so sánh 68 loài chim và thú, các nhà khoa học thấy loài nào ăn thức ăn có nguy cơ nhiễm khuẩn cao thì dạ dày càng chua. Kền kền lưng trắng chuyên ăn xác có pH khoảng 1,2, và con người đứng khá gần nó. Điều bất ngờ là các nhà nghiên cứu xếp con người vào nhóm ăn tạp, nhưng dạ dày người lại chua ngang các loài ăn xác. Axit mạnh là hàng rào diệt vi khuẩn. Cơ thể chỉ trang bị hàng rào đó khi thật sự cần, và thịt, nhất là thịt để lâu, chính là loại thức ăn cần đến nó.",
+      {
+       "fig": "ph",
+       "n": 1
+      },
       "Ruột cũng cho thấy điều tương tự. Ruột già giống một cái thùng ủ, nơi vi khuẩn lên men lá và cỏ thành năng lượng. Ở các loài vượn, cái thùng ủ này chiếm hơn 45% hệ tiêu hóa. Ở người, nó chỉ chiếm 17–25%. Ngược lại, ruột non, nơi hấp thu đạm, mỡ và thức ăn giàu năng lượng, chiếm gần 60%.",
       "Vì sao ruột người ngắn lại? Bộ não chỉ chiếm vài phần trăm khối lượng cơ thể nhưng dùng khoảng một phần năm năng lượng. Tính trên mỗi gram, mô não tốn năng lượng gấp khoảng hai mươi lần gan hay thận. Muốn nuôi một bộ não lớn, cơ thể phải cắt bớt ở chỗ khác. Thịt là nguồn năng lượng gọn, không cần ruột dài. Giả thuyết này có tên là \"giả thuyết mô tốn kém\" và vẫn đang bị tranh luận, vì một số phân tích trên nhiều loài thú không cho kết quả như dự đoán. Nhưng có một điều chắc chắn: ruột người không giống ruột của loài sống bằng lá.",
+      {
+       "fig": "gut",
+       "n": 2
+      },
       "Ăn thuần thực vật thì xì hơi nhiều, bụng dễ bất ổn. Đây không chỉ là cảm giác. Đậu và nhiều loại rau như bắp cải, bông cải xanh, cải Brussels, măng tây chứa raffinose và các loại đường khó tiêu. Ruột non không hấp thu được chúng, nên chúng xuống ruột già, bị vi khuẩn lên men và sinh khí. Trong các thử nghiệm cho người tham gia ăn nửa chén đậu mỗi ngày, gần một nửa báo xì hơi nhiều hơn trong tuần đầu, rồi giảm dần khi cơ thể quen. Một chế độ ăn mà cơ thể phải mất nhiều tuần mới quen thì khó gọi là phù hợp tự nhiên."
      ]
     },
@@ -893,6 +918,10 @@ var ARTICLES = [
       "Collagen, loại protein làm xương dẻo dai, ghi lại nguồn protein trong khẩu phần qua nhiều năm sống và có thể tồn tại hàng chục ngàn năm. Xương vì vậy giống cuốn nhật ký ăn uống của người đã khuất.",
       "Phương pháp này không bị vẻ ngoài đánh lừa. Gấu hang là loài gấu khổng lồ có răng nanh dữ tợn, nhìn qua ai cũng nghĩ nó ăn thịt. Vậy mà nitơ trong xương nó thấp ngang thú ăn cỏ.",
       "Người Neanderthal thì ngược lại. Trong khoảng từ 120.000 đến 37.000 năm trước, chỉ số nitơ trong xương họ ngang, thậm chí cao hơn các loài ăn thịt lớn sống cùng vùng. Năm 2019, các nhà khoa học đo riêng nitơ trong từng loại amino acid, tức từng viên gạch nhỏ ghép nên protein, và kết quả vẫn xác nhận Neanderthal đứng ở bậc dinh dưỡng rất cao. Người Oase, thuộc loài Homo sapiens như chúng ta, sống khoảng 40.000 năm trước, có chỉ số nitơ cao nhất trong số những người được nghiên cứu, nhiều khả năng nhờ ăn cá nước ngọt.",
+      {
+       "fig": "n15",
+       "n": 3
+      },
       "Chỉ số cao cũng có thể đến từ ăn voi ma mút, thú non, thịt thối, cá hay nấm. Một nghiên cứu năm 2025 còn cho rằng nguyên nhân có thể là ăn dòi. Nhưng gần như mọi cách giải thích đều xoay quanh động vật.",
       "Họ cũng không chỉ ăn thịt. Trong cao răng của người Neanderthal có hạt tinh bột và phytolith từ chà là, đậu và hạt cỏ, một số đã được nấu chín. Người hiện đại có trung bình sáu bản sao của gen amylase, loại enzyme tiêu hóa tinh bột trong nước bọt. Con người là loài ăn tạp. Nhưng ăn tạp khác với lấy rau làm nền tảng.",
       "Rau cũng có mặt tối. Thực vật không chạy trốn được nên tiến hóa ra các chất tự vệ như oxalate, lectin, phytate. Năm 2016, PETA bình chọn Liam Hemsworth là nam diễn viên thuần chay quyến rũ nhất. Anh ăn thuần chay gần bốn năm, rồi đến tháng 2/2019 thì mệt mỏi và bị sỏi thận. Sinh tố mỗi sáng của anh có gần năm vốc rau bina, và viên sỏi là calcium oxalate. Chuyện này không chứng minh rau có hại. Nó chỉ cho thấy ăn nhiều rau không có nghĩa là tốt hơn."
@@ -902,13 +931,25 @@ var ARTICLES = [
      "h": "Thợ săn",
      "blocks": [
       "Cơ thể người mang dấu vết của thợ săn. Vai người có thể tích năng lượng đàn hồi như một chiếc máy bắn đá: khi vung tay ra sau, gân và dây chằng quanh vai bị kéo căng, rồi nhả ra khi ném. Khoảng một nửa lực của cú ném đến từ đó, và ném là động tác nhanh nhất cơ thể người làm được. Gần như không loài nào ném vũ khí xa, mạnh và chính xác như con người. Hai mắt đặt phía trước cho tầm nhìn chiều sâu, giúp ước lượng khoảng cách và điểm rơi. Ba thay đổi ở eo, vai và cánh tay giúp con người ném được xuất hiện cùng nhau khoảng 2 triệu năm trước ở Homo erectus, đúng lúc săn bắt trở nên phổ biến.",
+      {
+       "fig": "throw",
+       "n": 4
+      },
       "Nhà thần kinh học William Calvin còn đưa ra một suy luận. Cú ném đòi hỏi bộ não phải lên kế hoạch trước cả chuỗi động tác và dự đoán con mồi sẽ ở đâu khi hòn đá bay tới. Theo ông, chính khả năng tính trước đó có thể đã mở đường cho ngôn ngữ và việc nghĩ xa về tương lai. Đây vẫn là giả thuyết, nhưng nó cho thấy săn mồi có thể không chỉ nuôi cơ thể mà còn nhào nặn cả cách con người suy nghĩ.",
       "Cùng thời điểm đó, cơ thể người cũng có thêm những đặc điểm để chạy bền: gân Achilles đàn hồi như lò xo, dây chằng gáy giữ đầu ổn định, da gần như không lông và đầy tuyến mồ hôi để thoát nhiệt. Con người chạy nước rút rất tệ, nhưng chạy đường dài thì hiếm loài nào bằng. Một bộ khung có thể ném giáo và rượt con mồi đến khi nó kiệt sức, khó mà là bộ khung của một loài sống bằng lá.",
+      {
+       "fig": "run",
+       "n": 5
+      },
       "Con người không chỉ săn, mà còn tổ chức săn và biết để dành. Ở Schöningen (Đức), người ta tìm thấy những ngọn giáo gỗ hoàn chỉnh nhất thời đồ đá cũ, nằm cạnh xác hơn 50 con ngựa bị xẻ thịt. Khoảng 200.000 năm trước, người Neanderthal đã lập đội, lùa cả bầy ngựa vào bẫy ven hồ. Ở hang Qesem (Israel), từ khoảng 400.000 năm trước, người ta mang chân hươu về hang, giữ nguyên lớp da bọc ngoài để tủy bên trong không hỏng, có khi đến 9 tuần sau mới đập xương ra ăn. Đó là một dạng đồ hộp thời tiền sử. Còn ở Neumark-Nord (Đức), khoảng 125.000 năm trước, người Neanderthal mang xác của ít nhất 172 con thú lớn về một chỗ, đập xương thành hàng chục ngàn mảnh rồi đun trong nước để lấy mỡ.",
       {
        "quote": "Một loài biết lập đội đi săn, trữ tủy và mở cả xưởng nấu mỡ xương thì khó có thể xem thịt chỉ là món phụ."
       },
-      "Ngay cả ký sinh trùng cũng xác nhận điều này. Ba loài sán dây Taenia (sán bò, sán heo và sán châu Á) chỉ trưởng thành được trong ruột người, không có vật chủ cuối cùng nào khác, và chúng vào cơ thể qua thịt sống hoặc chưa chín. Từng có thời người ta cho rằng con người nhiễm sán khi bắt đầu nuôi bò, nuôi heo khoảng 10.000 năm trước. Nhưng khi dựng lại cây phả hệ của sán, các nhà khoa học thấy chúng đã nhảy từ linh cẩu và sư tử sang tổ tiên loài người ở châu Phi từ trước khi người hiện đại ra đời, vì cả hai cùng ăn một loại con mồi. Sau đó chính con người mới lây ngược sán sang gia súc. Một loài ký sinh không thể chuyên hóa để sống nhờ con người qua đường thịt sống, nếu ăn thịt chỉ là chuyện thỉnh thoảng."
+      "Ngay cả ký sinh trùng cũng xác nhận điều này. Ba loài sán dây Taenia (sán bò, sán heo và sán châu Á) chỉ trưởng thành được trong ruột người, không có vật chủ cuối cùng nào khác, và chúng vào cơ thể qua thịt sống hoặc chưa chín. Từng có thời người ta cho rằng con người nhiễm sán khi bắt đầu nuôi bò, nuôi heo khoảng 10.000 năm trước. Nhưng khi dựng lại cây phả hệ của sán, các nhà khoa học thấy chúng đã nhảy từ linh cẩu và sư tử sang tổ tiên loài người ở châu Phi từ trước khi người hiện đại ra đời, vì cả hai cùng ăn một loại con mồi. Sau đó chính con người mới lây ngược sán sang gia súc. Một loài ký sinh không thể chuyên hóa để sống nhờ con người qua đường thịt sống, nếu ăn thịt chỉ là chuyện thỉnh thoảng.",
+      {
+       "fig": "taenia",
+       "n": 6
+      }
      ]
     },
     {
@@ -948,6 +989,10 @@ var ARTICLES = [
       {
        "lead": "Vitamin A.",
        "text": "Vitamin A dạng có sẵn (retinol) chỉ có trong sữa, trứng, cá, nội tạng. Rau củ chỉ có beta-carotene, cơ thể phải tự chuyển đổi. Cơ thể hấp thu 75–100% retinol, nhưng với beta-carotene trong thức ăn thường chỉ 10–30%. Có tới 45% người khỏe mạnh chuyển đổi beta-carotene kém, một phần do gen."
+      },
+      {
+       "fig": "absorb",
+       "n": 7
       },
       {
        "lead": "Kẽm, B12, magie.",
@@ -1280,6 +1325,7 @@ function openArticle(slug, noScroll) {
       else if (b.lead) { var lp = wEl('p', 'r-lead'); lp.append(wEl('strong', null, b.lead), document.createTextNode(' ' + b.text)); sec.appendChild(lp); }
       else if (b.html) { var hd = wEl('div', 'r-html'); hd.innerHTML = b.html; sec.appendChild(hd); }
       else if (b.widget === 'viahe') sec.appendChild(vhWidget(b.items));
+      else if (b.fig && window.mfFig) sec.appendChild(window.mfFig(b));
     });
     body.appendChild(sec);
     if (!s.h) return;
