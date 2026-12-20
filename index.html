@@ -530,17 +530,30 @@
 
 <script>
 // ── Tab switching ──
-function switchTab(name, btn) {
+// Navigation: every tab and article has its own #hash, so the browser Back button moves inside the site.
+function switchTab(name) {
+  var h = name === 'writing' ? '#writing' : '#' + name;
+  if (location.hash === h) { route(); window.scrollTo({ top: 0, behavior: 'smooth' }); } else location.hash = h;
+}
+function showTab(name) {
+  var panel = document.getElementById('tab-' + name), was = panel.classList.contains('active');
   document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
-  document.querySelectorAll('.nav-tabs button').forEach(function(b){ b.classList.remove('active'); });
-  document.getElementById('tab-' + name).classList.add('active');
-  btn.classList.add('active');
-  window.scrollTo({top:0, behavior:'smooth'});
-  if (name === 'writing' && !window._wLoaded) loadWriting();
-  if (name !== 'writing' && /^#writing/.test(location.hash)) history.replaceState(null, '', location.pathname);
-  if (name === 'writing' && !/^#writing/.test(location.hash)) history.replaceState(null, '', W.open ? '#writing/' + W.open : '#writing');
+  document.querySelectorAll('.nav-tabs button').forEach(function(b){ b.classList.toggle('active', b.getAttribute('onclick').indexOf("'" + name + "'") > -1); });
+  panel.classList.add('active');
+  if (!was) window.scrollTo({ top: 0 });
   wProgress();
 }
+function route() {
+  var h = location.hash, m = h.match(/^#writing(?:\/(.+))?$/);
+  if (m) {
+    showTab('writing'); window._wLoaded = true;
+    if (m[1]) { if (m[1] !== W.open) { if (!W.open && document.querySelector('.w-list')) W.idxY = W.lastY || 0; openArticle(decodeURIComponent(m[1])); } }
+    else if (W.open || !document.querySelector('.w-list')) { renderIndex(); window.scrollTo({ top: W.idxY || 0 }); }
+    return;
+  }
+  showTab(h === '#cv' ? 'cv' : 'projects');
+}
+addEventListener('scroll', function(){ if (!W.open) W.lastY = window.scrollY; }, { passive: true });
 
 // ── Slideshow (NO autoplay) ──
 var SS = {};
@@ -1290,7 +1303,7 @@ function renderIndex() {
   ARTICLES.forEach(function(a, i) {
     var v = a[W.lang], li = wEl('li');
     var card = wEl('a', 'w-card'); card.href = '#writing/' + a.slug; card.lang = W.lang;
-    card.onclick = function(e){ e.preventDefault(); openArticle(a.slug); };
+    card.onclick = function(e){ e.preventDefault(); W.idxY = window.scrollY; location.hash = '#writing/' + a.slug; };
     var mid = wEl('div');
     var meta = wMeta('w-meta', [v.kicker, wDate(a, W.lang), wMinutes(v, W.lang) + ' ' + WT[W.lang].min]);
     var t = wEl('h3', 'w-title'); t.appendChild(wEl('span', null, v.title));
@@ -1309,14 +1322,13 @@ function openArticle(slug, noScroll) {
   var a = ARTICLES.filter(function(x){ return x.slug === slug; })[0];
   if (!a) return renderIndex();
   W.open = slug;
-  if (location.hash !== '#writing/' + slug) history.replaceState(null, '', '#writing/' + slug);
   var v = a[W.lang], L = WT[W.lang], root = document.getElementById('writing-root');
   root.innerHTML = '';
   var art = wEl('article', 'r-fade'); art.lang = W.lang;
 
   var bar = wEl('div', 'r-bar');
   var back = wEl('button', 'r-back'); back.append(wEl('i'), document.createTextNode(L.all));
-  back.onclick = function(){ history.replaceState(null, '', '#writing'); renderIndex(); window.scrollTo({ top: 0 }); };
+  back.onclick = function(){ if (history.length > 1 && W.cameFromIndex) history.back(); else location.hash = '#writing'; };
   bar.append(back);
 
   var hero = wEl('header', 'r-hero');
@@ -1470,13 +1482,7 @@ function wProgress() {
   p.style.width = Math.max(0, Math.min(1, -r.top / (total > 0 ? total : 1) + 0.02)) * 100 + '%';
 }
 addEventListener('scroll', wProgress, { passive: true });
-addEventListener('hashchange', function(){
-  var m = location.hash.match(/^#writing(?:\/(.+))?$/);
-  if (!m) return;
-  var wb = document.querySelector(".nav-tabs button[onclick*='writing']");
-  if (wb && !document.getElementById('tab-writing').classList.contains('active')) switchTab('writing', wb);
-  if (m[1] && m[1] !== W.open) openArticle(m[1]); else if (!m[1] && W.open) renderIndex();
-});
+addEventListener('hashchange', function(){ W.cameFromIndex = !W.open && !!document.querySelector('.w-list'); route(); });
 
 // ── Cursor trail: small outlined squares drifting down ──
 (function(){
@@ -1522,8 +1528,7 @@ var yrEl = document.getElementById('yr'); if (yrEl) yrEl.textContent = new Date(
 window.addEventListener('DOMContentLoaded', function() {
   loadGithubFolder('1_Royal_Ninh-Thuan', 'main');
   loadGithubFolder('2_Others', 'other');
-  if (/^#writing/.test(location.hash)) { var wb = document.querySelector(".nav-tabs button[onclick*='writing']"); if (wb) switchTab('writing', wb); }
-  setTimeout(function(){ if (!window._wLoaded) loadWriting(); }, 1200);
+  route();
 });
 </script>
 </body>
